@@ -21,6 +21,17 @@
 <body class="is-preload">
   <div id="scroll-progress" aria-hidden="true"><span></span></div>
   <canvas id="immersive-scene" aria-hidden="true"></canvas>
+  <div id="globe-fallback" aria-hidden="true">
+    <div class="fallback-globe">
+      <span class="fallback-latitude"></span>
+      <span class="fallback-longitude"></span>
+      <span class="fallback-orbit fallback-orbit-one"></span>
+      <span class="fallback-orbit fallback-orbit-two"></span>
+      <i class="fallback-node node-one"></i>
+      <i class="fallback-node node-two"></i>
+      <i class="fallback-node node-three"></i>
+    </div>
+  </div>
   <div id="scene-hud" aria-hidden="true"><span class="hud-pulse"></span> INTERACTIVE SYSTEM FIELD <span class="hud-divider">/</span> MOVE TO EXPLORE</div>
   <!-- Wrapper -->
   <div id="wrapper">
@@ -263,7 +274,7 @@
           <br><br>
         </p>
         <div class="detail-tech"><h3>Languages/Tools:</h3><div class="detail-tech-list"><span>Python</span><span>OpenCV</span><span>Ultralytics YOLO</span><span>pickle</span><span>RTSP</span></div></div>
-<div class="detail-actions"><a class="button" href="">Link</a></div>
+<div class="detail-actions"><a class="button" href="#contact">Request details</a></div>
 
         <!--  -->
 
@@ -317,7 +328,7 @@
       <article class="readmore" id="read9">
         <h2 class="major">WhatsApp Broadcast Bot</h2>
         <span class="image main">
-          <video width="560" height="300" autoplay muted loop>
+          <video controls playsinline preload="metadata">
             <source src="images/ReadMore/bot.mp4" type="video/mp4">
           </video>
         </span>
@@ -441,9 +452,7 @@
       <article class="readmore" id="read4">
         <h2 class="major">Report Summary Generation</h2>
         <span class="image main"><img src="images/ReadMore/sum1.png" /></span>
-        <p style="text-align: justify; 
-        margin-top: -55px;
-        margin-bottom: -35px;">
+        <p>
           The focus of the project is on Extractive Summary Generation. The system allows users to input files in
           various formats, such as .pdf, .docs, or .txt. After receiving the input file, the system processes and cleans
           it to extract relevant sentences. To determine the importance of each sentence, a scoring mechanism utilizing
@@ -481,7 +490,7 @@
       <article class="readmore" id="read3">
         <h2 class="major">Reviewer</h2>
         <span class="image main">
-          <video width="560" height="300" autoplay muted loop>
+          <video controls playsinline preload="metadata">
             <source src="images/ReadMore/Reviewer.mp4" type="video/mp4">
           </video>
         </span>
