@@ -38,7 +38,6 @@
       const target = document.getElementById(link.dataset.nav);
       if (!target) return;
       event.preventDefault();
-      body.classList.add("scene-engaged");
       target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
       history.replaceState(null, "", "#" + link.dataset.nav);
     });
@@ -168,7 +167,7 @@
     const theta = golden * i;
     const p = [Math.cos(theta) * radius * 1.27, y * 1.27, Math.sin(theta) * radius * 1.27];
     const blend = (Math.sin(theta * .7) + 1) * .5;
-    const color = [0.92 - blend * .38, 0.43 + blend * .22, 0.82 + blend * .16];
+    const color = [0.92 - blend * .10, 0.43 + blend * .18, 0.66 + blend * .27];
     sphere.push({ p, color });
   }
 
@@ -203,7 +202,7 @@
         if (ring === 1) return [u, 0, v * .78];
         return [0, u, v * .78];
       };
-      const c = ring === 1 ? [0.38,0.65,0.98] : [0.88,0.48,0.78];
+      const c = ring === 1 ? [0.62,0.53,0.83] : [0.92,0.43,0.67];
       pushLine(point(a), point(b), c, c, .47);
     }
   }
@@ -215,7 +214,7 @@
     const y = 1 - 2 * ((i + .5) / 66);
     const r = Math.sqrt(1 - y*y) * (1.9 + .5 * ((i % 7) / 6));
     const p = [Math.cos(t)*r, y*(1.9 + .5*((i%5)/4)), Math.sin(t)*r];
-    const c = i % 3 === 0 ? [0.42,0.82,0.86] : [0.82,0.48,0.98];
+    const c = i % 3 === 0 ? [0.70,0.53,0.82] : [0.92,0.48,0.69];
     satellites.push({p,c});
     if (i % 3 === 0) {
       const nearest = sphere.reduce((best,node)=> {
