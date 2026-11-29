@@ -695,3 +695,105 @@ body.is-article-visible #header, body.is-article-visible #footer { transform: no
   flex-wrap: wrap !important;
   margin: 0 0 .5rem !important;
 }
+
+
+/* Full-width immersive sections: keep the 3D scene behind every selected section. */
+#wrapper {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  padding-left: clamp(.65rem, 1.6vw, 1.7rem);
+  padding-right: clamp(.65rem, 1.6vw, 1.7rem);
+}
+#immersive-scene {
+  z-index: 1;
+  opacity: .72;
+  transition: opacity .5s ease;
+  mask-image: radial-gradient(ellipse at 61% 48%, #000 0%, rgba(0,0,0,.92) 48%, rgba(0,0,0,.58) 83%, rgba(0,0,0,.2) 100%);
+}
+body.scene-engaged #immersive-scene { opacity: .86; }
+#header, #main { position: relative; z-index: 4; }
+#scene-hud { z-index: 5; }
+#main#main { width: 100%; max-width: none; }
+#main#main > article[id] {
+  box-sizing: border-box;
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: clamp(1.25rem, 2.8vw, 3rem) auto;
+  padding: clamp(1.2rem, 2.6vw, 3rem) clamp(1rem, 2.7vw, 3.25rem);
+  background: linear-gradient(135deg, rgba(25,25,33,.79), rgba(16,17,24,.75));
+  border-color: rgba(181,156,255,.28);
+  box-shadow: 0 26px 82px rgba(0,0,0,.25), inset 0 1px rgba(255,255,255,.045);
+  backdrop-filter: blur(14px) saturate(1.12);
+  -webkit-backdrop-filter: blur(14px) saturate(1.12);
+  scroll-margin-top: 106px;
+}
+#main#main > article[id] .portfolio-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: clamp(.8rem, 1.25vw, 1.25rem);
+}
+#main#main > article[id] .skill-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+}
+#main#main > article[id] .experience-entry,
+#main#main > article[id] .portfolio-card,
+#main#main > article[id] .skill-panel,
+#main#main > article[id] .education-item {
+  background: linear-gradient(140deg, rgba(39,38,47,.82), rgba(23,24,31,.76));
+  border-color: rgba(196,186,220,.27);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+#main#main > article[id] .portfolio-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+#main#main > article[id] .portfolio-card .project-link { margin-top: auto; align-self: flex-start; }
+#main#main > article[id] h2.major,
+#main#main > article[id] h3,
+#main#main > article[id] h4 { overflow-wrap: anywhere; }
+#main#main > article[id] p,
+#main#main > article[id] li { overflow-wrap: anywhere; }
+
+@media (min-width: 1600px) {
+  #main#main > article[id] { padding-inline: clamp(2rem, 3vw, 4.5rem); }
+  #main#main > article[id] .portfolio-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+}
+@media (max-width: 1024px) {
+  #wrapper { padding-left: .9rem; padding-right: .9rem; }
+  #main#main > article[id] { scroll-margin-top: 92px; }
+}
+@media (max-width: 760px) {
+  #wrapper { padding: 1.5rem .65rem 1.25rem; }
+  #main#main > article[id] {
+    width: 100% !important;
+    margin: 1rem auto 1.35rem;
+    padding: 1.25rem .9rem;
+    border-radius: 17px;
+    background: linear-gradient(145deg, rgba(26,26,34,.88), rgba(17,18,25,.85));
+    scroll-margin-top: 82px;
+  }
+  #immersive-scene {
+    opacity: .58;
+    mask-image: radial-gradient(ellipse at 50% 44%, #000 0%, rgba(0,0,0,.82) 54%, rgba(0,0,0,.35) 100%);
+  }
+  body.scene-engaged #immersive-scene { opacity: .68; }
+  #scene-hud { right: 9px; bottom: 7px; }
+  #main#main > article[id] .experience-entry,
+  #main#main > article[id] .portfolio-card,
+  #main#main > article[id] .skill-panel,
+  #main#main > article[id] .education-item { padding: .95rem; }
+  #main#main > article[id] .portfolio-grid,
+  #main#main > article[id] .skill-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 390px) {
+  #wrapper { padding-inline: .45rem; }
+  #main#main > article[id] { padding: 1rem .72rem; }
+  #site-nav ul li a { padding: .62rem .66rem; font-size: .61rem; }
+  #scene-hud { font-size: 6px; letter-spacing: .08em; }
+}
+@media (hover: none) and (pointer: coarse) {
+  #main#main > article[id] .portfolio-card:hover { transform: none; }
+}
