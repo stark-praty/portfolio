@@ -18,6 +18,7 @@
       const target = document.getElementById(link.dataset.nav);
       if (!target) return;
       event.preventDefault();
+      body.classList.add("scene-engaged");
       target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
       history.replaceState(null, "", "#" + link.dataset.nav);
     });
