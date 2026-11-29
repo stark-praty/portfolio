@@ -5,8 +5,7 @@
   body.classList.remove("is-article-visible", "is-switching");
   body.classList.add("scroll-ready");
 
-  // The original template hides the hero while is-preload is present.
-  // Reveal it as soon as this script runs, without waiting for every asset.
+  // The original Dimension template hides the hero during preload.
   const revealPage = () => body.classList.remove("is-preload");
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", revealPage, { once: true });
@@ -16,61 +15,124 @@
   window.addEventListener("load", revealPage, { once: true });
 
   const nav = document.getElementById("site-nav");
+  const homeLink = nav?.querySelector("a[data-home]");
   const links = Array.from(document.querySelectorAll("#site-nav a[data-nav]"));
-  const sections = links.map(link => document.getElementById(link.dataset.nav)).filter(Boolean);
-  const portfolioStage = document.getElementById("portfolio-stage");
-  if (portfolioStage && "IntersectionObserver" in window) {
+  const main = document.getElementById("main");
+  const header = document.getElementById("header");
+  const stage = document.getElementById("portfolio-stage");
+  const articles = Array.from(main?.querySelectorAll(":scope > article") || []);
+  const articleById = new Map(articles.map(article => [article.id, article]));
+  const navIds = new Set(links.map(link => link.dataset.nav));
+  const progress = document.querySelector("#scroll-progress span");
+  const year = document.getElementById("current-year");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (year) year.textContent = String(new Date().getFullYear());
+
+  const setActiveNav = id => {
+    links.forEach(link => {
+      const active = link.dataset.nav === id;
+      link.classList.toggle("active", active);
+      if (active) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+    homeLink?.classList.remove("active");
+    homeLink?.removeAttribute("aria-current");
+  };
+
+  const openPanel = (id, options = {}) => {
+    const panel = articleById.get(id);
+    if (!panel || !nav) return false;
+
+    articles.forEach(article => {
+      const active = article === panel;
+      article.classList.toggle("is-active", active);
+      article.setAttribute("aria-hidden", active ? "false" : "true");
+    });
+
+    // A project detail card always returns to the Projects tab.
+    const navId = navIds.has(id) ? id : (panel.classList.contains("readmore") ? "projects" : "");
+    if (navId) setActiveNav(navId);
+    body.classList.add("portfolio-active");
+
+    if (options.updateHash !== false) {
+      history.replaceState(null, "", "#" + id);
+    }
+    if (options.keepNavVisible !== false) {
+      nav.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    }
+    return true;
+  };
+
+  // Read-more project cards are part of the same one-card-at-a-time experience.
+  articles.filter(article => article.classList.contains("readmore")).forEach(article => {
+    if (!article.querySelector(".panel-back-link")) {
+      const heading = article.querySelector("h2.major");
+      if (heading) {
+        const back = document.createElement("a");
+        back.className = "panel-back-link";
+        back.href = "#projects";
+        back.textContent = "← Back to projects";
+        heading.before(back);
+      }
+    }
+  });
+
+  // Start with About selected when the visitor reaches the second stage.
+  const requested = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+  openPanel(articleById.has(requested) ? requested : "intro", {
+    updateHash: false,
+    keepNavVisible: false
+  });
+
+  nav?.addEventListener("click", event => {
+    const link = event.target.closest("a");
+    if (!link) return;
+
+    if (link.dataset.home === "true") {
+      event.preventDefault();
+      body.classList.remove("portfolio-active");
+      links.forEach(item => {
+        item.classList.remove("active");
+        item.removeAttribute("aria-current");
+      });
+      homeLink?.classList.add("active");
+      homeLink?.setAttribute("aria-current", "page");
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+      header?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      return;
+    }
+
+    const id = link.dataset.nav;
+    if (id && openPanel(id)) event.preventDefault();
+  });
+
+  // Handle Explore project and Back to projects links without leaving the panel view.
+  main?.addEventListener("click", event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || link.closest("#site-nav")) return;
+    const id = decodeURIComponent(link.getAttribute("href").slice(1));
+    if (articleById.has(id) && openPanel(id)) event.preventDefault();
+  });
+
+  window.addEventListener("hashchange", () => {
+    const id = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+    if (articleById.has(id)) openPanel(id, { updateHash: false });
+  });
+
+  // Keep the 3D layer active only while the visitor is in the portfolio stage.
+  if (stage && "IntersectionObserver" in window) {
     const stageObserver = new IntersectionObserver(entries => {
       const entry = entries[0];
       if (entry) body.classList.toggle("portfolio-active", entry.isIntersecting);
     }, { threshold: 0.01, rootMargin: "0px 0px -8% 0px" });
-    stageObserver.observe(portfolioStage);
-  } else if (portfolioStage && window.scrollY >= portfolioStage.offsetTop - window.innerHeight) {
-    body.classList.add("portfolio-active");
-  }
-  const progress = document.querySelector("#scroll-progress span");
-  const year = document.getElementById("current-year");
-  if (year) year.textContent = String(new Date().getFullYear());
-
-  // Use native browser anchors; never hide the header or switch modal panels.
-  links.forEach(link => {
-    link.addEventListener("click", event => {
-      const target = document.getElementById(link.dataset.nav);
-      if (!target) return;
-      event.preventDefault();
-      target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-      history.replaceState(null, "", "#" + link.dataset.nav);
-    });
-  });
-
-  const setActive = id => {
-    links.forEach(link => {
-      const active = link.dataset.nav === id;
-      link.classList.toggle("active", active);
-      if (active) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-    });
-  };
-
-  if ("IntersectionObserver" in window) {
-    const revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.09, rootMargin: "0px 0px -5% 0px" });
-
-    document.querySelectorAll("#main > article").forEach(section => revealObserver.observe(section));
-
-    const navObserver = new IntersectionObserver(entries => {
-      const visible = entries.filter(entry => entry.isIntersecting).sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible) setActive(visible.target.id);
-    }, { rootMargin: "-25% 0px -60% 0px", threshold: [0, .15, .35, .6] });
-    sections.forEach(section => navObserver.observe(section));
-  } else if (sections[0]) {
-    setActive(sections[0].id);
+    stageObserver.observe(stage);
+  } else if (stage) {
+    const updateStage = () => {
+      const rect = stage.getBoundingClientRect();
+      body.classList.toggle("portfolio-active", rect.bottom > 0 && rect.top < window.innerHeight);
+    };
+    window.addEventListener("scroll", updateStage, { passive: true });
+    updateStage();
   }
 
   let scrollQueued = false;
@@ -91,7 +153,7 @@
   // Interactive WebGL neural-orbit field. No third-party 3D runtime required.
   const canvas = document.getElementById("immersive-scene");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!canvas || reducedMotion) return;
+  if (!canvas) return;
 
   const gl = canvas.getContext("webgl", { alpha: true, antialias: true, depth: true, powerPreference: "low-power" });
   if (!gl) {
@@ -290,15 +352,17 @@
   window.addEventListener("resize", resize, {passive:true});
   resize();
 
-  window.addEventListener("pointermove", event => {
-    targetX = (event.clientX / Math.max(1, window.innerWidth) - .5) * 1.3;
-    targetY = (event.clientY / Math.max(1, window.innerHeight) - .5) * .9;
-  }, {passive:true});
+  if (!reducedMotion) {
+    window.addEventListener("pointermove", event => {
+      targetX = (event.clientX / Math.max(1, window.innerWidth) - .5) * 1.3;
+      targetY = (event.clientY / Math.max(1, window.innerHeight) - .5) * .9;
+    }, {passive:true});
+  }
 
   const render = timestamp => {
     if (document.hidden) { frame = 0; return; }
-    frame = window.requestAnimationFrame(render);
-    if (timestamp - lastTime < 28) return;
+    if (!reducedMotion) frame = window.requestAnimationFrame(render);
+    if (!reducedMotion && timestamp - lastTime < 28) return;
     lastTime = timestamp;
     pointerX += (targetX-pointerX)*.025;
     pointerY += (targetY-pointerY)*.025;
@@ -306,8 +370,9 @@
     const t=timestamp*.00011;
     const rx = -.22 + pointerY*.32 + Math.sin(t*.7)*.08;
     const ry = t + pointerX*.45;
-    const shift = window.innerWidth < 700 ? 0 : .82;
-    const model = multiply(translation(shift, 0, -4.8), multiply(rotationY(ry), rotationX(rx)));
+    const shift = window.innerWidth < 700 ? 0 : .62;
+    const scale = new Float32Array([1.12,0,0,0, 0,1.12,0,0, 0,0,1.12,0, 0,0,0,1]);
+    const model = multiply(translation(shift, 0, -4.45), multiply(rotationY(ry), multiply(rotationX(rx), scale)));
     const proj = perspective(Math.PI/3.25, width/Math.max(1,height), .1, 40);
     const mvp = multiply(proj, model);
 
