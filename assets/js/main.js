@@ -8,6 +8,16 @@
   const nav = document.getElementById("site-nav");
   const links = Array.from(document.querySelectorAll("#site-nav a[data-nav]"));
   const sections = links.map(link => document.getElementById(link.dataset.nav)).filter(Boolean);
+  const portfolioStage = document.getElementById("portfolio-stage");
+  if (portfolioStage && "IntersectionObserver" in window) {
+    const stageObserver = new IntersectionObserver(entries => {
+      const entry = entries[0];
+      if (entry) body.classList.toggle("portfolio-active", entry.isIntersecting);
+    }, { threshold: 0.01, rootMargin: "0px 0px -8% 0px" });
+    stageObserver.observe(portfolioStage);
+  } else if (portfolioStage && window.scrollY >= portfolioStage.offsetTop - window.innerHeight) {
+    body.classList.add("portfolio-active");
+  }
   const progress = document.querySelector("#scroll-progress span");
   const year = document.getElementById("current-year");
   if (year) year.textContent = String(new Date().getFullYear());
@@ -148,7 +158,7 @@
     const theta = golden * i;
     const p = [Math.cos(theta) * radius * 1.27, y * 1.27, Math.sin(theta) * radius * 1.27];
     const blend = (Math.sin(theta * .7) + 1) * .5;
-    const color = [0.49 + blend * .24, 0.42 + blend * .42, 0.98 - blend * .13];
+    const color = [0.92 - blend * .38, 0.43 + blend * .22, 0.82 + blend * .16];
     sphere.push({ p, color });
   }
 
@@ -183,7 +193,7 @@
         if (ring === 1) return [u, 0, v * .78];
         return [0, u, v * .78];
       };
-      const c = ring === 1 ? [0.36,0.83,0.87] : [0.62,0.49,0.95];
+      const c = ring === 1 ? [0.38,0.65,0.98] : [0.88,0.48,0.78];
       pushLine(point(a), point(b), c, c, .47);
     }
   }
@@ -195,7 +205,7 @@
     const y = 1 - 2 * ((i + .5) / 66);
     const r = Math.sqrt(1 - y*y) * (1.9 + .5 * ((i % 7) / 6));
     const p = [Math.cos(t)*r, y*(1.9 + .5*((i%5)/4)), Math.sin(t)*r];
-    const c = i % 3 === 0 ? [0.43,0.86,0.9] : [0.66,0.55,1.0];
+    const c = i % 3 === 0 ? [0.42,0.82,0.86] : [0.82,0.48,0.98];
     satellites.push({p,c});
     if (i % 3 === 0) {
       const nearest = sphere.reduce((best,node)=> {
