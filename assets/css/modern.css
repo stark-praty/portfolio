@@ -1498,3 +1498,178 @@ body.portfolio-active #scene-hud { opacity: .8 !important; visibility: visible !
   #portfolio-stage #main > article.is-active { animation: none !important; }
   #immersive-scene { transition: none !important; }
 }
+
+
+/* Alternating project showcase rows: large imagery, concise copy, aligned actions. */
+#portfolio-stage #main > article#projects {
+  width: 100% !important;
+  max-width: none !important;
+}
+#portfolio-stage #main > article#projects .portfolio-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: clamp(1rem, 1.5vw, 1.45rem) !important;
+  margin-top: 1.5rem;
+}
+#portfolio-stage #main > article#projects .portfolio-card {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.05fr) minmax(280px, .95fr);
+  grid-template-rows: auto auto 1fr auto auto;
+  grid-template-areas: "label media" "title media" "description media" "tags media" "actions media";
+  align-items: center;
+  gap: .55rem clamp(1.2rem, 2.5vw, 2.5rem);
+  min-width: 0;
+  padding: clamp(1rem, 1.7vw, 1.55rem);
+  border-radius: 9px !important;
+  text-align: left;
+  background: linear-gradient(125deg, rgba(36,32,40,.84), rgba(24,27,33,.82)) !important;
+  border: 1px solid rgba(233,130,173,.21) !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,.18), inset 0 1px rgba(255,255,255,.035);
+  transition: border-color .28s ease, box-shadow .28s ease, transform .28s ease, background .28s ease;
+}
+#portfolio-stage #main > article#projects .portfolio-card:nth-child(even) {
+  grid-template-columns: minmax(280px, .95fr) minmax(0, 1.05fr);
+  grid-template-areas: "media label" "media title" "media description" "media tags" "media actions";
+}
+#portfolio-stage #main > article#projects .portfolio-card > img {
+  grid-area: media;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 220px;
+  max-height: 300px;
+  margin: 0 !important;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 6px !important;
+  background: rgba(0,0,0,.2);
+  filter: saturate(.92);
+  transition: transform .5s cubic-bezier(.2,.8,.2,1), filter .5s ease;
+}
+#portfolio-stage #main > article#projects .portfolio-card > .project-label { grid-area: label; margin: 0; align-self: end; font-size: .68rem !important; letter-spacing: .12em; }
+#portfolio-stage #main > article#projects .portfolio-card > h3 { grid-area: title; margin: 0; font-size: clamp(1.22rem, 1.15vw, 1.55rem) !important; line-height: 1.3 !important; }
+#portfolio-stage #main > article#projects .portfolio-card > p { grid-area: description; margin: 0 !important; max-width: 66ch; font-size: .94rem !important; line-height: 1.72 !important; }
+#portfolio-stage #main > article#projects .portfolio-card > .project-tags { grid-area: tags; display: flex; flex-wrap: wrap; justify-content: flex-start; gap: .4rem; margin: .15rem 0 0; }
+#portfolio-stage #main > article#projects .portfolio-card > .project-actions { grid-area: actions; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: .55rem; margin-top: .25rem; }
+#portfolio-stage #main > article#projects .project-actions .button,
+#portfolio-stage #main > article#projects .project-actions a {
+  display: inline-flex !important; align-items: center; justify-content: center; gap: .4rem;
+  min-height: 38px; margin: 0 !important; padding: .55rem .9rem; border-radius: 5px !important;
+  font-size: .7rem !important; letter-spacing: .035em; line-height: 1.2 !important;
+  white-space: normal; text-align: center; text-decoration: none;
+}
+#portfolio-stage #main > article#projects .project-action-primary {
+  color: #fff !important; border: 1px solid rgba(233,130,173,.56) !important;
+  background: linear-gradient(110deg, rgba(217,110,157,.26), rgba(170,138,203,.17)) !important;
+}
+#portfolio-stage #main > article#projects .project-action-secondary {
+  color: #efb4cb !important; border: 1px solid rgba(233,130,173,.27) !important;
+  background: rgba(233,130,173,.045) !important;
+}
+#portfolio-stage #main > article#projects .portfolio-card:hover {
+  transform: translateY(-3px); border-color: rgba(233,130,173,.58) !important;
+  background: linear-gradient(125deg, rgba(45,37,48,.91), rgba(26,29,36,.89)) !important;
+  box-shadow: 0 18px 44px rgba(0,0,0,.27), 0 0 20px rgba(217,110,157,.10);
+}
+#portfolio-stage #main > article#projects .portfolio-card:hover > img { transform: scale(1.025); filter: saturate(1.08); }
+#portfolio-stage #main > article#projects .project-actions a:hover {
+  border-color: rgba(233,130,173,.72) !important; background: rgba(217,110,157,.18) !important; transform: translateY(-2px);
+}
+
+/* Read-more views are compact centered detail panels, not oversized full-screen text sheets. */
+#portfolio-stage #main > article.readmore {
+  width: min(1120px, 100%) !important; max-width: 1120px !important;
+  margin: 1.15rem auto 2rem !important; padding: clamp(1.35rem, 2.2vw, 2.5rem) !important;
+  border-radius: 9px !important;
+}
+#portfolio-stage #main > article.readmore h2.major { margin-bottom: 1.1rem !important; }
+#portfolio-stage #main > article.readmore p {
+  max-width: 82ch; margin: 0 0 1.1rem !important;
+  font-size: .96rem !important; line-height: 1.78 !important; text-align: left; overflow-wrap: anywhere;
+}
+#portfolio-stage #main > article.readmore .image.main {
+  display: block; width: min(100%, 900px); margin: 1.25rem auto 1.6rem !important;
+  overflow: hidden; border-radius: 7px; background: rgba(0,0,0,.2); text-align: center;
+}
+#portfolio-stage #main > article.readmore .image.main img {
+  display: block; width: 100% !important; height: auto !important; max-height: min(58vh, 560px);
+  margin: 0 !important; object-fit: contain !important;
+}
+#portfolio-stage #main > article.readmore video {
+  display: block; width: 100% !important; height: auto !important; max-width: 900px;
+  max-height: min(62vh, 560px); aspect-ratio: 16 / 9; margin: 0 auto !important;
+  object-fit: contain !important; background: #111;
+}
+#portfolio-stage #main > article.readmore h3.major.readm {
+  display: block; margin: 1.45rem 0 .65rem !important; font-size: .95rem !important; letter-spacing: .015em;
+}
+#portfolio-stage #main > article.readmore .detail-tech { margin: 1.4rem 0 1.1rem; }
+#portfolio-stage #main > article.readmore .detail-tech h3 {
+  margin: 0 0 .7rem !important; color: #fff !important; font-size: .95rem !important; letter-spacing: .02em;
+}
+#portfolio-stage #main > article.readmore .detail-tech-list { display: flex; flex-wrap: wrap; gap: .5rem; align-items: flex-start; }
+#portfolio-stage #main > article.readmore .detail-tech-list span {
+  display: inline-flex; align-items: center; padding: .42rem .68rem;
+  border: 1px solid rgba(170,138,203,.3); border-radius: 5px;
+  background: rgba(170,138,203,.10); color: rgba(255,255,255,.9); font: 500 .77rem "DM Mono", monospace;
+}
+#portfolio-stage #main > article.readmore p.lang { margin: 0 !important; padding: 0; text-align: left; font-style: normal; }
+#portfolio-stage #main > article.readmore .detail-actions {
+  display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center;
+  gap: .65rem; margin: 1.5rem 0 .25rem;
+}
+#portfolio-stage #main > article.readmore .detail-actions .button,
+#portfolio-stage #main > article.readmore > .button {
+  display: inline-flex !important; align-items: center; justify-content: center;
+  min-height: 40px; margin: 0 !important; padding: .58rem 1rem;
+  border-radius: 5px !important; font-size: .72rem !important; line-height: 1.2 !important;
+}
+
+/* Original per-item hover affordances, tuned to the rose/mauve palette. */
+#portfolio-stage #main > article#work .experience-entry { position: relative; transition: border-color .28s ease, box-shadow .28s ease, transform .28s ease, background .28s ease; }
+#portfolio-stage #main > article#work .experience-entry:hover {
+  transform: translateX(4px); border-color: rgba(233,130,173,.58) !important;
+  box-shadow: inset 3px 0 0 rgba(233,130,173,.88), 0 12px 30px rgba(0,0,0,.24), 0 0 16px rgba(217,110,157,.08);
+}
+#portfolio-stage #main > article#skills .skill-panel { transition: border-color .25s ease, background .25s ease, box-shadow .25s ease, transform .25s ease; }
+#portfolio-stage #main > article#skills .skill-panel:hover {
+  transform: translateY(-4px); border-color: rgba(170,138,203,.68) !important;
+  background: linear-gradient(135deg, rgba(54,43,60,.82), rgba(34,34,42,.84)) !important;
+  box-shadow: 0 12px 30px rgba(0,0,0,.24), 0 0 18px rgba(170,138,203,.11);
+}
+#portfolio-stage #main > article#skills .skill-chips span { transition: transform .2s ease, border-color .2s ease, color .2s ease, background .2s ease; }
+#portfolio-stage #main > article#skills .skill-chips span:hover {
+  transform: translateY(-2px); color: #fff !important; border-color: rgba(233,130,173,.64) !important; background: rgba(217,110,157,.17) !important;
+}
+#portfolio-stage #main > article#education .education-item { transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease; }
+#portfolio-stage #main > article#education .education-item:hover {
+  transform: translateY(-3px); border-color: rgba(233,130,173,.52) !important; box-shadow: 0 12px 30px rgba(0,0,0,.23);
+}
+#portfolio-stage #main > article#contact .contact-link { transition: border-color .25s ease, transform .25s ease, background .25s ease; }
+#portfolio-stage #main > article#contact .contact-link:hover {
+  transform: translateX(4px); border-color: rgba(233,130,173,.62) !important; background: rgba(217,110,157,.10) !important;
+}
+#portfolio-stage #main > article#projects .project-actions a:focus-visible,
+#portfolio-stage #site-nav a:focus-visible { outline: 2px solid #e982ad; outline-offset: 3px; }
+
+@media (max-width: 760px) {
+  #portfolio-stage #main > article#projects .portfolio-card,
+  #portfolio-stage #main > article#projects .portfolio-card:nth-child(even) {
+    grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto auto auto auto auto;
+    grid-template-areas: "media" "label" "title" "description" "tags" "actions";
+    gap: .7rem; padding: .85rem;
+  }
+  #portfolio-stage #main > article#projects .portfolio-card > img {
+    width: 100% !important; min-height: 0; max-height: 260px; aspect-ratio: 16 / 9;
+  }
+  #portfolio-stage #main > article.readmore { width: 100% !important; max-width: 100% !important; padding: 1.1rem .9rem !important; }
+  #portfolio-stage #main > article.readmore .image.main { width: 100%; }
+  #portfolio-stage #main > article.readmore .image.main img,
+  #portfolio-stage #main > article.readmore video { max-height: 48vh; }
+}
+@media (hover: none) and (pointer: coarse) {
+  #portfolio-stage #main > article#projects .portfolio-card:hover,
+  #portfolio-stage #main > article#work .experience-entry:hover,
+  #portfolio-stage #main > article#skills .skill-panel:hover,
+  #portfolio-stage #main > article#education .education-item:hover,
+  #portfolio-stage #main > article#contact .contact-link:hover { transform: none; }
+}
