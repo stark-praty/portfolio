@@ -276,8 +276,9 @@
   }, {passive:true});
 
   const render = timestamp => {
+    if (document.hidden) { frame = 0; return; }
     frame = window.requestAnimationFrame(render);
-    if (document.hidden || (timestamp - lastTime < 28)) return;
+    if (timestamp - lastTime < 28) return;
     lastTime = timestamp;
     pointerX += (targetX-pointerX)*.025;
     pointerY += (targetY-pointerY)*.025;
@@ -310,7 +311,12 @@
   };
 
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && !frame) frame=window.requestAnimationFrame(render);
+    if (document.hidden && frame) {
+      window.cancelAnimationFrame(frame);
+      frame = 0;
+    } else if (!document.hidden && !frame) {
+      frame = window.requestAnimationFrame(render);
+    }
   });
   frame=window.requestAnimationFrame(render);
   window.addEventListener("pagehide", () => {
