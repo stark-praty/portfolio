@@ -5,6 +5,16 @@
   body.classList.remove("is-article-visible", "is-switching");
   body.classList.add("scroll-ready");
 
+  // The original template hides the hero while is-preload is present.
+  // Reveal it as soon as this script runs, without waiting for every asset.
+  const revealPage = () => body.classList.remove("is-preload");
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", revealPage, { once: true });
+  } else {
+    revealPage();
+  }
+  window.addEventListener("load", revealPage, { once: true });
+
   const nav = document.getElementById("site-nav");
   const links = Array.from(document.querySelectorAll("#site-nav a[data-nav]"));
   const sections = links.map(link => document.getElementById(link.dataset.nav)).filter(Boolean);
