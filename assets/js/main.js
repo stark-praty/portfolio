@@ -370,9 +370,8 @@
     const t=timestamp*.00011;
     const rx = -.22 + pointerY*.32 + Math.sin(t*.7)*.08;
     const ry = t + pointerX*.45;
-    const shift = window.innerWidth < 700 ? 0 : .62;
-    const scale = new Float32Array([1.12,0,0,0, 0,1.12,0,0, 0,0,1.12,0, 0,0,0,1]);
-    const model = multiply(translation(shift, 0, -4.45), multiply(rotationY(ry), multiply(rotationX(rx), scale)));
+    const shift = window.innerWidth < 700 ? 0 : .82;
+    const model = multiply(translation(shift, 0, -4.8), multiply(rotationY(ry), rotationX(rx)));
     const proj = perspective(Math.PI/3.25, width/Math.max(1,height), .1, 40);
     const mvp = multiply(proj, model);
 
@@ -380,7 +379,7 @@
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.enable(gl.DEPTH_TEST);
     gl.enable(gl.BLEND);
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     gl.useProgram(program);
     gl.uniformMatrix4fv(loc.mvp,false,mvp);
 
@@ -391,7 +390,7 @@
 
     bindBuffer(pointBuffer);
     gl.uniform1i(loc.pointMode,1);
-    gl.uniform1f(loc.pointSize,(window.innerWidth < 700 ? 3.1 : 4.3)*pixelRatio);
+    gl.uniform1f(loc.pointSize,(window.innerWidth < 700 ? 2.8 : 3.8)*pixelRatio);
     gl.drawArrays(gl.POINTS,0,pointVerts.length/6);
   };
 
