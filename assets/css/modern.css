@@ -2015,3 +2015,17 @@ body.globe-fallback-active #immersive-scene { opacity: 0 !important; }
   #portfolio-stage #main > article#education .education-item:hover,
   #portfolio-stage #main > article#contact .contact-link:hover { transform:none; }
 }
+
+
+/* Corrected globe visibility and original-template skill-chip styling. */
+#immersive-scene { opacity:.42 !important; mask-image:none !important; -webkit-mask-image:none !important; }
+body.portfolio-active #immersive-scene { opacity:.72 !important; }
+#portfolio-stage #main > article[id] { background:linear-gradient(145deg,rgba(30,30,35,.64),rgba(25,25,31,.61)) !important; backdrop-filter:blur(7px) saturate(1.05) !important; -webkit-backdrop-filter:blur(7px) saturate(1.05) !important; }
+#portfolio-stage #main > article#skills .ulheaderprog { display:flex !important; flex-wrap:wrap !important; gap:11px !important; padding:0 !important; margin:0 0 1.25rem !important; list-style:none !important; }
+#portfolio-stage #main > article#skills .ulheaderprog li { display:inline-flex !important; align-items:center !important; justify-content:center !important; min-width:65px !important; width:auto !important; height:50px !important; margin:0 5px 0 0 !important; padding:0 12px !important; border-radius:6px !important; border:1px solid rgba(233,130,173,.28) !important; font-size:.76rem !important; line-height:1.2 !important; transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease !important; cursor:default !important; }
+#portfolio-stage #main > article#skills .ulheaderprog li.button-odds { background:rgba(233,130,173,.12) !important; color:#f2d6e2 !important; }
+#portfolio-stage #main > article#skills .ulheaderprog li.button-evens { background:rgba(170,138,203,.12) !important; color:#e4d8ef !important; }
+#portfolio-stage #main > article#skills .ulheaderprog li i { display:flex !important; justify-content:center !important; align-items:center !important; margin:0 !important; font-size:25px !important; }
+#portfolio-stage #main > article#skills .ulheaderprog li:hover { transform:translateY(-3px) !important; border-color:rgba(233,130,173,.7) !important; box-shadow:0 7px 18px rgba(0,0,0,.2) !important; }
+#portfolio-stage #main > article#skills .ulheaderprog li.nologoi { min-width:fit-content !important; }
+@media(max-width:760px) { #immersive-scene { opacity:.22 !important; } body.portfolio-active #immersive-scene { opacity:.28 !important; } #portfolio-stage #main > article[id] { backdrop-filter:blur(5px) !important; -webkit-backdrop-filter:blur(5px) !important; } }
