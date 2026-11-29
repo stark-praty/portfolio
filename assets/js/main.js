@@ -123,7 +123,8 @@
   if (stage && "IntersectionObserver" in window) {
     const stageObserver = new IntersectionObserver(entries => {
       const entry = entries[0];
-      if (entry) body.classList.toggle("portfolio-active", entry.isIntersecting);
+      if (entry?.isIntersecting) body.classList.add("portfolio-active");
+      else if (window.scrollY < (header?.offsetHeight || 0)) body.classList.remove("portfolio-active");
     }, { threshold: 0.01, rootMargin: "0px 0px -8% 0px" });
     stageObserver.observe(stage);
   } else if (stage) {
@@ -153,13 +154,21 @@
   // Interactive WebGL neural-orbit field. No third-party 3D runtime required.
   const canvas = document.getElementById("immersive-scene");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!canvas) return;
+  const activateGlobeFallback = () => body.classList.add("globe-fallback-active");
+  if (!canvas) { activateGlobeFallback(); return; }
 
-  const gl = canvas.getContext("webgl", { alpha: true, antialias: true, depth: true, powerPreference: "low-power" });
+  let gl = null;
+  try {
+    gl = canvas.getContext("webgl", { alpha: true, antialias: true, depth: true, powerPreference: "high-performance" })
+      || canvas.getContext("experimental-webgl", { alpha: true, antialias: true, depth: true });
+  } catch (error) {
+    activateGlobeFallback();
+  }
   if (!gl) {
-    canvas.style.display = "none";
+    activateGlobeFallback();
     return;
   }
+  canvas.dataset.webgl = "ready";
 
   const vertexShader = `
     attribute vec3 aPosition;
@@ -207,7 +216,8 @@
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error("WebGL program link failed");
   } catch (error) {
-    canvas.style.display = "none";
+    activateGlobeFallback();
+    canvas.dataset.webgl = "failed";
     return;
   }
 
@@ -370,7 +380,7 @@
     const t=timestamp*.00011;
     const rx = -.22 + pointerY*.32 + Math.sin(t*.7)*.08;
     const ry = t + pointerX*.45;
-    const shift = window.innerWidth < 700 ? 0 : .82;
+    const shift = window.innerWidth < 700 ? .12 : 1.28;
     const model = multiply(translation(shift, 0, -4.8), multiply(rotationY(ry), rotationX(rx)));
     const proj = perspective(Math.PI/3.25, width/Math.max(1,height), .1, 40);
     const mvp = multiply(proj, model);
@@ -390,7 +400,7 @@
 
     bindBuffer(pointBuffer);
     gl.uniform1i(loc.pointMode,1);
-    gl.uniform1f(loc.pointSize,(window.innerWidth < 700 ? 2.8 : 3.8)*pixelRatio);
+    gl.uniform1f(loc.pointSize,(window.innerWidth < 700 ? 3.0 : 4.0)*pixelRatio);
     gl.drawArrays(gl.POINTS,0,pointVerts.length/6);
   };
 
