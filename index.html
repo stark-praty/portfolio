@@ -1,782 +1,394 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="en">
 <head>
-  <title>Pratyush Garg</title>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-  <link rel="stylesheet" href="assets/css/main.css" />
-  <noscript>
-    <link rel="stylesheet" href="assets/css/noscript.css" />
-  </noscript>
-  <script src="https://kit.fontawesome.com/094b1510fd.js" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d17">
+  <meta name="description" content="Pratyush Garg — software engineer, co-founder and applied AI systems builder. Backend engineering, cloud platforms, enterprise software and responsible AI interests.">
+  <title>Pratyush Garg — Software Engineer & AI Systems Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d17;
+      --panel: #111522;
+      --panel-2: #151b2b;
+      --text: #f2f3fa;
+      --muted: #a1a8bb;
+      --line: rgba(194, 202, 228, .14);
+      --accent: #a78bfa;
+      --accent-2: #75d6c2;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 78% 4%, rgba(116, 88, 190, .18), transparent 34rem),
+        radial-gradient(ellipse at 0% 45%, rgba(61, 132, 132, .08), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      font-family: "Manrope", system-ui, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--accent-2); }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .mono, .eyebrow, .tag, .section-kicker, .date {
+      font-family: "DM Mono", monospace;
+      letter-spacing: .06em;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(11, 13, 23, .84);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.08rem; }
+    .brand span { color: var(--accent); }
+    .navlinks { display: flex; gap: 24px; align-items: center; font-size: .86rem; color: var(--muted); }
+    .navlinks a { transition: color .2s ease; }
+    .navlinks a:hover { color: var(--text); }
+    .hero { padding: 100px 0 78px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(260px, .6fr); gap: 64px; align-items: center; }
+    .eyebrow, .section-kicker { color: var(--accent-2); text-transform: uppercase; font-size: .72rem; }
+    h1 { font-size: clamp(3.2rem, 8vw, 6.3rem); line-height: .99; letter-spacing: -.075em; margin: 22px 0 20px; font-weight: 800; }
+    .hero h1 span { color: var(--accent); }
+    .lead { max-width: 720px; font-size: clamp(1.05rem, 2vw, 1.28rem); color: #d5d9e7; line-height: 1.65; }
+    .sublead { max-width: 690px; color: var(--muted); margin-top: 18px; font-size: .98rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; font-weight: 700; font-size: .86rem; transition: transform .2s, border-color .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); border-color: rgba(167,139,250,.7); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #171126; }
+    .btn.primary:hover { color: #171126; background: #beaaff; }
+    .profile-card {
+      position: relative; padding: 18px; border: 1px solid var(--line); border-radius: 26px;
+      background: linear-gradient(145deg, rgba(24, 30, 47, .92), rgba(15, 18, 31, .92));
+      box-shadow: 0 28px 80px rgba(0,0,0,.25);
+    }
+    .profile-card:before { content: ""; position: absolute; width: 130px; height: 130px; right: -24px; top: -30px; border: 1px solid rgba(167,139,250,.28); border-radius: 50%; pointer-events: none; }
+    .portrait { width: 100%; aspect-ratio: 4 / 4.3; object-fit: cover; object-position: center 25%; border-radius: 17px; background: var(--panel-2); }
+    .profile-meta { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 16px 2px 2px; }
+    .profile-meta strong { display: block; font-size: .92rem; }
+    .profile-meta span { color: var(--muted); font-size: .78rem; }
+    .status { display: inline-flex; align-items: center; gap: 8px; color: var(--accent-2) !important; font-size: .7rem !important; white-space: nowrap; }
+    .status:before { content: ""; width: 7px; height: 7px; background: var(--accent-2); border-radius: 50%; box-shadow: 0 0 14px rgba(117,214,194,.55); }
+    .quickfacts { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 24px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .fact strong { display: block; font-size: .98rem; }
+    .fact span { display: block; color: var(--muted); font-size: .76rem; margin-top: 2px; }
+    section { padding: 88px 0; border-bottom: 1px solid var(--line); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 34px; }
+    h2 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.08; letter-spacing: -.06em; margin: 9px 0 0; }
+    h3 { letter-spacing: -.035em; line-height: 1.25; }
+    .section-intro { max-width: 530px; color: var(--muted); margin: 0; font-size: .92rem; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: start; }
+    .about-copy p { color: #c2c8d8; margin: 0 0 17px; }
+    .principles { display: grid; gap: 12px; }
+    .principle { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+    .principle strong { display: block; margin-bottom: 4px; font-size: .95rem; }
+    .principle span { display: block; color: var(--muted); font-size: .84rem; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { border: 1px solid var(--line); background: linear-gradient(150deg, var(--panel), rgba(15,18,29,.94)); border-radius: 18px; padding: 22px; min-height: 210px; }
+    .card .number { color: var(--accent); font-family: "DM Mono", monospace; font-size: .74rem; }
+    .card h3 { margin: 15px 0 8px; font-size: 1.12rem; }
+    .card p { color: var(--muted); font-size: .85rem; margin: 0; }
+    .skill-groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .skill-group { padding: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 17px; }
+    .skill-group h3 { font-size: .95rem; margin: 0 0 14px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { display: inline-flex; padding: 6px 10px; border: 1px solid rgba(167,139,250,.23); border-radius: 999px; color: #d5cafa; font-size: .69rem; letter-spacing: 0; }
+    .tag.soft { border-color: var(--line); color: var(--muted); }
+    .timeline { display: grid; gap: 0; }
+    .role { display: grid; grid-template-columns: 190px 1fr; gap: 28px; padding: 25px 0; border-top: 1px solid var(--line); }
+    .date { font-size: .73rem; color: var(--accent-2); padding-top: 5px; }
+    .role h3 { margin: 0 0 4px; font-size: 1.12rem; }
+    .role .org { color: #d9dced; font-size: .88rem; font-weight: 700; }
+    .role p { color: var(--muted); margin: 9px 0 0; font-size: .88rem; max-width: 790px; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .project { border: 1px solid var(--line); background: var(--panel); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; min-height: 260px; }
+    .project-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .project-type { color: var(--accent-2); font: .7rem "DM Mono", monospace; text-transform: uppercase; letter-spacing: .04em; }
+    .project h3 { font-size: 1.25rem; margin: 17px 0 8px; }
+    .project p { color: var(--muted); font-size: .86rem; margin: 0; }
+    .project .tags { margin-top: auto; padding-top: 20px; }
+    .project a.inline-link { color: var(--accent); font-size: .82rem; font-weight: 700; margin-top: 18px; display: inline-block; }
+    .note { margin-top: 18px; padding: 18px 20px; border-left: 2px solid var(--accent-2); background: rgba(117,214,194,.06); color: #bdc8d2; font-size: .84rem; border-radius: 0 12px 12px 0; }
+    .safety-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 35px; }
+    .safety-copy { color: var(--muted); font-size: .92rem; }
+    .interest-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .interest { padding: 15px 16px; border: 1px solid var(--line); background: var(--panel); border-radius: 13px; font-size: .85rem; color: #d9ddec; }
+    .education-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .edu { background: var(--panel); border: 1px solid var(--line); border-radius: 17px; padding: 22px; }
+    .edu .date { margin-bottom: 8px; }
+    .edu h3 { margin: 0 0 6px; font-size: 1rem; }
+    .edu p { color: var(--muted); font-size: .84rem; margin: 4px 0; }
+    .certs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .cert { border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; color: #d8dced; font-size: .8rem; background: rgba(17,21,34,.7); }
+    .contact { display: flex; justify-content: space-between; align-items: center; gap: 28px; background: linear-gradient(115deg, rgba(167,139,250,.13), rgba(117,214,194,.06)); border: 1px solid var(--line); border-radius: 22px; padding: 30px; }
+    .contact p { color: var(--muted); margin: 9px 0 0; max-width: 620px; font-size: .9rem; }
+    footer { padding: 28px 0 42px; color: var(--muted); font-size: .76rem; display: flex; justify-content: space-between; gap: 16px; }
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr .72fr; gap: 30px; padding-top: 70px; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      .quickfacts { grid-template-columns: repeat(2, 1fr); }
+      .about-grid, .safety-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: min(100% - 32px, var(--max)); }
+      .nav { min-height: 62px; }
+      .navlinks { gap: 13px; font-size: .73rem; overflow-x: auto; }
+      .navlinks a:nth-child(3), .navlinks a:nth-child(4) { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 64px 0 52px; }
+      h1 { font-size: clamp(3rem, 16vw, 4.5rem); }
+      .profile-card { max-width: 330px; }
+      .portrait { aspect-ratio: 16 / 10; object-position: center 30%; }
+      section { padding: 65px 0; }
+      .section-head { display: block; }
+      .section-intro { margin-top: 14px; }
+      .cards, .skill-groups, .project-grid, .education-grid, .interest-list { grid-template-columns: 1fr; }
+      .role { grid-template-columns: 1fr; gap: 5px; }
+      .contact { display: block; padding: 23px; }
+      .contact .actions { margin-top: 20px; }
+      footer { display: block; }
+      footer span { display: block; margin-top: 5px; }
+    }
+  </style>
 </head>
-
-<body class="is-preload">
-  <!-- Wrapper -->
-  <div id="wrapper">
-    <!-- Header -->
-    <header id="header">
-      <div class="logo">
-        <img class="logo-img" src="images/A11.jpg" alt="ProfilePic" />
-      </div>
-      <div class="content">
-        <div class="inner">
-          <h1 style="margin-top: -30px; color: #ffffff;">Pratyush Garg</h1>
-          <p style="text-align: center; margin-top: -10px; color: #ffffff;">AI, Cloud and Software Contractor | Technical Consultant | .NET and Python Developer | Data Mining and Scraping</p>
-          <p style="text-align: center; margin-top: -23px; text-transform: none ; color: #ffffff;">MSc. ADVANCED
-            COMPUTER SCIENCE (University of Hertfordshire, England)</p>
-          <p style="color: #ffffff;">
-            Experienced software developer and Cloud Engineer with a strong background in Python, C#, .NET technologies,
-            and AI-driven solutions. Proficient in developing and hosting web applications on cloud platforms,
-            implementing APIs with various databases, and integrating AI techniques into software systems. Skilled in
-            data mining, web scraping, and building datasets, with practical experience working with JIRA and Git.
-            Versatile, client-focused, and valuable for software development, cloud engineering, and AI-enhanced
-            projects, including prompt engineering roles.
-          </p>
-        </div>
-
-      </div>
-      <nav style="border-color: #ffffff">
-        <ul>
-          <li><a href="#intro" style="color: #ffffff; text-decoration:none">Intro</a></li>
-          <li><a href="#work" style="color: #ffffff; text-decoration:none">Work</a></li>
-          <li><a href="#projects" style="color: #ffffff; text-decoration:none">Projects</a></li>
-          <li><a href="#skills" style="color: #ffffff; text-decoration:none">Skills</a></li>
-          <li><a href="#contact" style="color: #ffffff; text-decoration:none">Contact</a></li>
-
-          <!-- <li><a href="#elements">Elements</a></li> -->
-        </ul>
+<body>
+  <div class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#top">PG<span>.</span></a>
+      <nav class="navlinks" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#work">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#safety">AI Safety</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
       </nav>
-    </header>
-
-    <!-- Main -->
-    <div id="main">
-      <!-- Intro -->
-      <article id="intro">
-        <h2 class="major">Intro</h2>
-        <span class="image main"><img src="images/pic01.jpg" /></span>
-        <p>
-          As a software developer, I am passionate about my work and enjoy working on projects that solve real-world
-          problems. I have a strong background in Python, CSharp(C#) and .Net Technologies and am versatile enough to
-          work on both desktop and web applications furthermore, worked on projects that use a variety of languages and
-          frameworks.
-        </p>
-        <p>
-          I obtained my postgraduate degree from the University of Hertfordshire in England. During my studies, I have
-          gained valuable experience in Robotics and Artificial Life. Additionally, I have also learned about the
-          ethical and legal considerations that developers must take into account.
-        </p>
-        <p>
-          During my 1.5 years of experience as Cloud Engineer my main role was to develop Web Apps using MVC and deploy
-          and host them using Azure cloud services especially using Azure WebApps. Alongside this, my role was also
-          implementing Api’s either from MySQL, Azure SQL, PostgreSQL or any other endpoint provided. This job also
-          demands me to work on websites like Azure DevOps, and Atlassian JIRA. Directly/face-to-face interactions with
-          the client and customers help in effortless development moreover, providing them with continuous support,
-          fulfilling all the roles of an IT professional.
-        </p>
-      </article>
-
-      <!-- Work -->
-      <article id="work">
-        <h2 class="major">Work</h2>
-
-        <!-- work 4 -->
-        <h3 class="major">Freelancer:Technology and Content Creation</h3>
-        <span class="image main"><img src="images/freelancepic.png" style="margin-top: -20px" /></span>
-        <p>
-          <b style="font-style: italic;">Lead Tech & Content Developer</b>
-          <span style="float: right;font-style: italic;">July, 2023 - Till Date</span>
-        <ul class="work">
-          <li><b>Expertise in AI and Digital Innovation</b>: As a CTO, Senior Developer, and Content Creator, I
-            specialize in integrating AI technologies and digital content creation, pushing the boundaries of what's
-            possible in technology and media.</li>
-          <li><b>Diverse Project Portfolio</b>: My work spans a variety of projects, including AI model enhancement,
-            innovative
-            digital marketing tools, data mining, and multimedia content creation, showcasing a blend of technical skill
-            and creative vision.</li>
-          <li><b>Focus on User Engagement and Success:</b> Each project is driven by a commitment to delivering
-            successful
-            outcomes and engaging user experiences, utilizing advanced tools and techniques.
-          </li>
-          <li>
-            <b>Technological Proficiency</b>: Proficient in a range of cutting-edge tools like ChatGPT 4, Adobe Premier
-            Pro, Dalle 3, and Streamlit, ensuring high-quality, innovative solutions across all projects.
-          </li>
-        </ul>
-        </p>
-
-        <!-- work 3 -->
-        <h3 class="major">Hanu Software Solutions</h3>
-        <span class="image main"><img src="images/hanu.jpg" style="margin-top: -20px" /></span>
-        <p>
-          <b style="font-style: italic;">Cloud Engineer (CEI)</b>
-          <span style="float: right;font-style: italic;">May, 2021 - August, 2022</span>
-        <ul class="work">
-          <li> Developed web apps for the client, one for creating and hosting Zoom meetings, and another for users to
-            join the meetings.</li>
-          <li> Utilized ASP.NET MVC, .NET Core, SQL Server, HTML, CSS, and JavaScript for web apps.</li>
-          <li> Created a healthcare records management web app using React.js, .NET APIs, Hapi FHIR Server APIs, and
-            PostgreSQL.</li>
-          <li> Integrated Hapi FHIR server for patient records, PDF rendering for health reports, EPIC server for
-            patient history retrieval.</li>
-          <li> Designed workflows, forms, views, and project charters with Microsoft Projects Online.</li>
-          <li> Implemented the project environment with timesheets, governance workflows, and views for effective
-            project status tracking.</li>
-        </ul>
-        </p>
-
-        <!-- work 2 -->
-        <h3 class="major">Smart Study Hub</h3>
-        <p>
-          <b style="font-style: italic;">Machine Learning Intern</b>
-          <span style="float: right;font-style: italic;">July, 2020</span>
-        <ul class="work">
-          <li>Regression of CoVid-19 Data using Python</li>
-          <li>Data mining, web scrapping websites and creating cleaned datasets</li>
-        </ul>
-        </p>
-
-        <!-- work 1 -->
-        <h3 class="major">ISSAC IT LABS SOLUTIONS LPP</h3>
-        <p>
-          <b style="font-style: italic;">Junior Java Developer</b>
-          <span style="float: right;font-style: italic;">June, 2018 - August, 2018</span>
-        <ul class="work">
-          <li>Java Full Stack Development</li>
-        </ul>
-        </p>
-      </article>
-
-      <!-- Projects -->
-      <article id="projects">
-        <h2 class="major">Projects</h2>
-        <div class="row" style="margin-top: 30px;">
-
-          <!-- project 11 -->
-          <div class="card box-hover col-md-5">
-            <span class="card-img-top image main"><img src="images/pic03.jpg"
-                style="margin-top: -20px" /></span>
-            <div class="card-body">
-              <h4 class="card-title major">SaveChild</h4>
-              <p class="card-text">
-                <b>May 2025 - June 2025</b><span style="float: right"><i>Eleserv Softech</i></span>
-              </p>
-              <a class="button" href="#read11">Read more</a>
-            </div>
-          </div>
-          
-          <!-- project 10 -->
-          <div class="card box-hover col-md-5">
-            <span class="card-img-top image main"><img src="images/projects/RealesateThumb.png"
-                style="margin-top: -20px" /></span>
-            <div class="card-body">
-              <h4 class="card-title major">RealEstate Website</h4>
-              <p class="card-text">
-                <b>April 2024 - September 2024</b><span style="float: right"><i>Freelance</i></span>
-              </p>
-              <a class="button" href="#read10">Read more</a>
-            </div>
-          </div>
-
-          <!-- project 9 -->
-          <div class="card box-hover col-md-5">
-            <span class="card-img-top image main"><img src="images/projects/WhatsAppThumb.png"
-                style="margin-top: -20px" /></span>
-            <div class="card-body">
-              <h4 class="card-title major">WhatsApp Broadcast Bot</h4>
-              <p class="card-text">
-                <b>June 2024 - August 2024</b><span style="float: right"><i>MSc Project</i></span>
-              </p>
-              <a class="button" href="#read9">Read more</a>
-              <!-- <a class="button" href="https://github.com/stark-praty/WhatsAppBot">Project Link</a> -->
-            </div>
-          </div>
-
-          <!-- project 8 -->
-          <div class="card box-hover col-md-5">
-            <span class="card-img-top image main"><img src="images/projects/DashboardThumb.png"
-                style="margin-top: -20px" /></span>
-            <div class="card-body">
-              <h4 class="card-title major">Streamlit Dashboards</h4>
-              <p class="card-text">
-                <b>July 2023 - Till Now</b><span style="float: right"><i>Freelance</i></span>
-              </p>
-              <a class="button" href="#read8">Read more</a>
-            </div>
-          </div>
-
-          <!-- project 7 -->
-          <div class="card box-hover col-md-5">
-            <span class="card-img-top image main"><img src="images/projects/AiContentThumb.png"
-                style="margin-top: -20px" /></span>
-            <div class="card-body">
-              <h4 class="card-title major">AI Content Innovation</h4>
-              <p class="card-text">
-                <b>July 2023 - Till Now</b><span style="float: right"><i>Freelance</i></span>
-              </p>
-              <a class="button" href="#read7">Read more</a>
-              <a class="button" href="https://www.youtube.com/@GAiGuruji">Channel Link</a>
-            </div>
-          </div>
-
-          <!-- project 6 -->
-          <div class="card box-hover col-md-5">
-            <span class="card-img-top image main"><img src="images/projects/E-cardThumb.png"
-                style="margin-top: -20px" /></span>
-            <div class="card-body">
-              <h4 class="card-title major">Digital Business Card</h4>
-              <p class="card-text">
-                <b>July 2023 - Till Now</b><span style="float: right"><i>Freelance</i></span>
-              </p>
-              <a class="button" href="#read6">Read more</a>
-              <a class="button">Links Inside</a>
-            </div>
-          </div>
-
-          <!-- project 5 -->
-          <div class="card box-hover col-md-5">
-            <span class="card-img-top image main"><img src="images/projects/ResearchThumb.jpg"
-                style="margin-top: -20px" /></span>
-            <div class="card-body">
-              <h4 class="card-title major">Research Analysis</h4>
-              <p class="card-text">
-                <b>October 2022 - January 2023</b><span style="float: right"><i>Master’s Module Project</i></span>
-              </p>
-              <a class="button" href="#read5">Read more</a>
-              <a class="button" href="https://github.com/stark-praty/Research_Analysis">Project Link</a>
-            </div>
-          </div>
-
-          <!-- project 4 -->
-          <div class="card box-hover col-md-5">
-            <span class="card-img-top image main"><img src="images/projects/SumThumb.jpg"
-                style="margin-top: -20px" /></span>
-            <div class="card-body">
-              <h4 class="card-title major">Report Summary Generation</h4>
-              <p class="card-text">
-                <b>December 2020 - January 2021</b>
-                <span style="float: right"><i>B. Tech Major Project</i></span>
-              </p>
-              <a class="button" href="#read4">Read more</a>
-              <a class="button" href="https://github.com/stark-praty/Report_Summary_Generation">Project Link</a>
-            </div>
-          </div>
-
-          <!-- project 3 -->
-          <div class="card box-hover col-md-5">
-            <span class="card-img-top image main"><img src="images/projects/ReviewerThumb.png"
-                style="margin-top: -20px" /></span>
-            <div class="card-body">
-              <h4 class="card-title major">Reviewer</h4>
-              <p class="card-text">
-                <b>June 2020 - January 2020</b>
-                <span style="float: right"><i>B. Tech Minor Project</i></span>
-              </p>
-              <a class="button" href="#read3">Read more</a>
-              <a class="button" href="https://github.com/stark-praty/Reviewer">Project Link</a>
-            </div>
-          </div>
-
-          <!-- project 2 -->
-          <div class="card box-hover col-md-5">
-            <span class="card-img-top image main"><img src="images/pic03.jpg" style="margin-top: -20px" /></span>
-            <div class="card-body">
-              <h4 class="card-title major">Movie Recommendation System</h4>
-              <p class="card-text">
-                <b>July 2019</b>
-                <span style="float: right"><i>Summer Training B.Tech</i></span>
-              </p>
-              <a class="button" href="#read2">Read more</a>
-              <a class="button" href="https://github.com/stark-praty/Movei_Recommendation-Python">Project Link</a>
-            </div>
-          </div>
-
-          <!-- project 1 -->
-          <div class="card box-hover col-md-5">
-            <span class="card-img-top image main"><img src="images/projects/SchoolThumb.png"
-                style="margin-top: -20px" /></span>
-            <div class="card-body">
-              <h4 class="card-title major">School Management System</h4>
-              <p class="card-text">
-                <b>June 2018 - August 2018</b>
-                <span style="float: right"><i>Internship ISSAC</i></span>
-              </p>
-              <a class="button" href="#read1">Read more</a>
-              <a class="button" href="https://github.com/stark-praty/Student_management">Project Link</a>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- Read more -->
-      <article class="readmore" id="read11">
-        <h2 class="major">Save Child Bharat</h2>
-        <span class="image main"><img src="images/pic03.jpg" style="margin-top: -20px" /></span>
-        <p>
-          <br>This project is a dynamic real-time child safety monitoring system designed to enhance domestic security for children aged 0–6 years. It integrates facial recognition to identify and track children across multiple camera feeds and employs YOLO-based object detection to identify hazardous objects (e.g., knives, scissors, bottles) within user-defined danger zones. The system fetches live configuration data from an API, enabling seamless addition, removal, or modification of users, cameras, and zones without requiring application restarts. It combines multiprocessing for user-level isolation and multithreading for efficient parallel camera monitoring, ensuring scalable and adaptable performance in real-world home environments.
-          <br><br>
-        </p>
-        <h3 class="major readm">Languages/Tools: </h3>
-        <p class="lang">Python, OpenCV, Ultralytics YOLO, pickle, RTSP</p>
-        <!-- <a class="button" href="">Link</a> -->
-      </article>
-
-      <article class="readmore" id="read10">
-        <h2 class="major">RealEstate Website</h2>
-        <span class="image main"><img src="images/projects/RealesateThumb.png" style="margin-top: -20px" /></span>
-        <p>
-          <b>FindProperty</b>
-          <br>FindProperty is a real estate platform, similar to UK-based sites like Rightmove and Zoopla, where users
-          can buy, sell, and rent properties such as homes, flats, and commercial spaces. I contributed to the
-          development of the platform, primarily using Angular for the front-end, which enabled dynamic, responsive user
-          interfaces. The platform also incorporated DALL·E for generating interactive media, such as property images
-          and videos, enhancing the overall user experience with dynamic and personalised content. The use of HTML5 and
-          CSS3 ensured the platform’s responsiveness across multiple devices. As part of the team, I worked on
-          implementing search functionalities and optimising the overall user journey, ensuring the platform aligned
-          with business goals and provided a seamless experience for users.
-          <br><br>
-          <b>LocalHouse</b>
-          <br>LocalHouse operates as a property agency platform, where properties are listed directly by the agency. The
-          platform allows potential buyers and renters to connect with agents efficiently. For this project, I worked on
-          creating a clean and functional interface using HTML5 and CSS3, ensuring easy navigation and smooth
-          interactions between users and agents. The focus of this platform was on simplicity and direct communication,
-          allowing clients to quickly find the necessary property details and contact agents. My role involved enhancing
-          the user experience, ensuring that the platform was intuitive and easy to navigate.
-          <br><br>
-          <b>SmartRent</b>
-          <br>SmartRent is a platform that functions similarly to Airbnb, enabling users to book short-term rental
-          properties. The platform is designed to provide an efficient and user-friendly experience for both guests and
-          hosts. I contributed to the project by developing the front-end using HTML5 and CSS3, ensuring the site was
-          visually appealing and responsive. The platform’s primary features include property listing management,
-          booking systems, and payment processing. I focused on ensuring smooth navigation and quick access to necessary
-          information, allowing users to easily book or list properties. The project required effective collaboration
-          with cross-functional teams to deliver a robust and reliable platform.
-        </p>
-        <h3 class="major readm">Languages/Tools: </h3>
-        <p class="lang">HTML5, CSS3, Angular, DALL·E, RumwayMl</p>
-        <a class="button" href="https://findproperty.site/">FindProperty</a>
-        <a class="button" href="https://localhouse.onrender.com/">LocalHouse</a>
-        <a class="button" href="https://smartrent-8wrq.onrender.com/">SmartRent</a>
-      </article>
-
-      <article class="readmore" id="read9">
-        <h2 class="major">WhatsApp Broadcast Bot</h2>
-        <span class="image main">
-          <video width="560" height="300" autoplay muted loop>
-            <source src="images/ReadMore/bot.mp4" type="video/mp4">
-          </video>
-        </span>
-        <p>
-          The project titled "Transforming Social Media: Development of a Multi-Platform Broadcast Bot" focuses on
-          creating an innovative solution for seamless communication across multiple social media platforms. By
-          leveraging browser automation, Python, and natural language processing (NLP), the bot is designed to send
-          media-rich content, such as text, images, and videos, to diverse audiences efficiently.
-          <br><br> The project addresses key challenges such as bulk messaging, real-time translation, and
-          cross-platform compatibility, allowing users to interact across platforms like WhatsApp, Telegram, and
-          Instagram. It integrates technologies like Playwright for browser automation and Argos Translate for language
-          translation, ensuring user-friendly communication regardless of language barriers.
-          <br><br> The bot's modular and scalable design also provides robust error handling, making it a reliable tool
-          for both personal and business use, enhancing modern digital communication practices.lex data in an accessible
-          and visually engaging manner, enabling users to glean insights effortlessly.
-          <br><br>
-          The Repo is private, email for full source code.
-        </p>
-        <h3 class="major readm">Languages/Tools: </h3>
-        <p class="lang">Python, Streamlit, Playwright, ArgosTechTranslate</p>
-        <a class="button" href="https://github.com/stark-praty/WhatsAppBot">Project Link</a>
-      </article>
-
-      <article class="readmore" id="read8">
-        <h2 class="major">Streamlit Dashboards</h2>
-        <span class="image main"><img src="images/projects/DashboardThumb.png" style="margin-top: -20px" /></span>
-        <p>
-          This initiative involves the development of advanced data visualization and analytics dashboards, akin to
-          PowerBI in functionality and design. The dashboards feature interactive graphs and user-friendly interfaces,
-          making them highly effective for data interpretation and decision-making. A key aspect of this project is the
-          integration and analysis of YouTube live stream data, which is utilized to create these comprehensive
-          dashboards. The aim is to present complex data in an accessible and visually engaging manner, enabling users
-          to glean insights effortlessly.
-          <br><br>
-          The Repo is private, email for full source code.
-        </p>
-        <h3 class="major readm">Languages/Tools: </h3>
-        <p class="lang">Python, Streamlit</p>
-        <a class="button" href="https://github.com/stark-praty/tubeBoard">Project Link</a>
-      </article>
-
-      <article class="readmore" id="read7">
-        <h2 class="major">AI Content Innovation</h2>
-        <span class="image main"><img src="images/projects/AiContentThumb.png" style="margin-top: -20px" /></span>
-        <p>
-          This comprehensive project showcases an extensive application of AI in various realms of content creation and
-          development. Key components include enhancing ChatGPT 4 functionalities, developing AI avatars and images,
-          utilizing illusion diffusion models for sophisticated visual effects, and converting text into diverse media
-          formats. Additionally, the project encompasses the creation and management of faceless YouTube channels, AI
-          speaking avatars, and an AI news anchor, demonstrating a pioneering approach in digital media. These efforts
-          highlight the fusion of AI with creative content strategies, producing high-quality, engaging, and innovative
-          content for a range of digital platforms.
-        </p>
-        <h3 class="major readm">Languages/Tools: </h3>
-        <p class="lang">Adobe Premier Pro, CapCut, Dalle 3, Pika Labs, ChatGPT 4 + (Bots), Midjourney, Runway ML,
-          LeonardoAi, Huggingface.io, Narakeet, Elevenlabs, Haygen, Wav2Lip.</p>
-        <a class="button" href="https://www.youtube.com/@GAiGuruji">Channel Link</a>
-      </article>
-
-      <article class="readmore" id="read6">
-        <h2 class="major">Digital Business Card</h2>
-        <span class="image main"><img src="images/projects/E-cardThumb.png" style="margin-top: -20px" /></span>
-        <p>
-          This project involves the creation of dynamic e-business cards, revolutionizing traditional networking tools
-          with a digital twist. Moving beyond standard designs, these business cards are featured as hosted e-cards with
-          animated QR codes. Users can scan these codes to directly access the card's details online. Each QR code is
-          uniquely tailored to reflect the business or individual it represents, offering a creative and personalized
-          approach. This innovative method not only modernizes the business card format but also significantly enhances
-          user interaction and engagement, creating a lasting impression in professional exchanges.
-        </p>
-        <h3 class="major readm">Languages/Tools: </h3>
-        <p class="lang">HTML5, CSS3, JavaScript, Huggingface.co (for QR codes).</p>
-        <a class="button" href="https://hindustanmarbles.onrender.com/">Project Link 1</a>
-        <a class="button" href="https://shriramsteel.onrender.com/">Project Link 2</a>
-        <a class="button" href="https://adiagropack.onrender.com/">Project Link 3</a>
-      </article>
-
-      <article class="readmore" id="read5">
-        <h2 class="major">Research Analysis</h2>
-        <span class="image main"><img src="images/ReadMore/research1.jpg" style="margin-top: -20px" /></span>
-        <p>
-          Cholesterol levels show how much cholesterol is circulating in your blood. A drastic change in cholesterol
-          levels leads to heart disease.Cigarette smoking, high blood pressure, and high blood cholesterol are the most
-          clearly established risk factors that have been identified as being strongly associated with coronary heart
-          disease. We are currently analysing how the cholesterol level is different for males and females.
-        </p>
-        <span class="image main"><img src="images/ReadMore/research2.jpg" style="margin-top: -20px" /></span>
-        <p>
-          Dataset has 303 observations (rows) and 17 variables (columns). This study attempts to evaluate whether
-          cholesterol level is different for male and female. We ask the
-          following research question:
-        </p>
-        <p>
-          Is there a difference in the mean Cholesterol level in Cleveland between Male and Female populations?
-        </p>
-        <p>
-          The null hypothesis is:
-          H0: There is no difference in the mean cholesterol level in Cleveland between male and female populations.
-        </p>
-        <p>
-          Alternative hypothesis is:
-          H1: There is a difference in the mean cholesterol level in Cleveland between the male and female populations.
-        </p>
-        <p>
-          Firstly dataset is filtered for necessary outliers. Then from the newly created csv file visualization had
-          been done to get a clear overview:-
-          <br><b>1.</b> Is are research question correct according to the data.
-          <br><b>2.</b> Which analysis techique to be used for the final result.
-        </p>
-        <h3 class="major readm">Languages/Tools: </h3>
-        <p class="lang">R</p>
-        <a class="button" href="https://github.com/stark-praty/Research_Analysis">Project Link</a>
-      </article>
-
-      <article class="readmore" id="read4">
-        <h2 class="major">Report Summary Generation</h2>
-        <span class="image main"><img src="images/ReadMore/sum1.png" style="margin-top: -20px" /></span>
-        <p style="text-align: justify; 
-        margin-top: -55px;
-        margin-bottom: -35px;">
-          The focus of the project is on Extractive Summary Generation. The system allows users to input files in
-          various formats, such as .pdf, .docs, or .txt. After receiving the input file, the system processes and cleans
-          it to extract relevant sentences. To determine the importance of each sentence, a scoring mechanism utilizing
-          a matrix is employed. The system is designed and deployed using PyQt5, providing a user-friendly graphical
-          interface for inputting files and viewing the generated summaries. This project aims to create an efficient
-          and effective way of generating concise summaries from text files, making use of modern technologies for
-          enhanced user experience and accessibility.
-        </p>
-        <span class="image main"><img src="images/ReadMore/sum2.png" style="margin-top: -20px" /></span>
-        <p>
-          When we initially created this application, there were only a few online apps available, and most of them were
-          console-based. In contrast, we developed a comprehensive UI-based windows application using Python designer.
-          This application offers several advantages over its counterparts:
-          <br />
-          <b>1.</b> It allows users to work seamlessly even when internet services are down, ensuring uninterrupted
-          access and
-          usability.
-          <br />
-          <b>2.</b> There is no need to open any website or remember URLs, making it more convenient and user-friendly.
-          <br />
-          <b>3.</b> Our application enables users to upload entire papers without any restriction on word count, making
-          it
-          highly versatile for different document sizes.
-          <br>
-          By developing this full UI-based windows application, we aimed to provide users with a more efficient and
-          robust tool that enhances their workflow and simplifies document handling.
-
-        </p>
-        <h3 class="major readm">Languages/Tools: </h3>
-        <p class="lang">Python, PyQT5</p>
-        <a class="button" href="https://github.com/stark-praty/Report_Summary_Generation">Project Link</a>
-      </article>
-
-      <article class="readmore" id="read3">
-        <h2 class="major">Reviewer</h2>
-        <span class="image main">
-          <video width="560" height="300" autoplay muted loop>
-            <source src="images/ReadMore/Reviewer.mp4" type="video/mp4">
-          </video>
-        </span>
-        <p style="text-align: justify;">
-          Introducing our groundbreaking web application – your ultimate destination for comprehensive product reviews
-          across diverse market segments! Seamlessly blending cutting-edge technologies, our platform offers a seamless
-          and interactive user experience. Imagine a space where you can explore product insights, all meticulously
-          aggregated and updated in real-time. <b><i>"REVIEWER"</i></b>
-          <br /><br />
-          Harnessing a multi-tiered approach, we've woven together HTML5, CSS, and JavaScript to craft an intuitive and
-          visually captivating front-end. Our robust Back-End, powered by NodeJs, ensures flawless functionality and
-          smooth navigation, enhancing your journey on our platform.
-          <br /><br />
-          What sets us apart is our data aggregation prowess, thanks to Python's efficient web crawling capabilities. We
-          meticulously extract vital product details from a myriad of online sources, providing you with a holistic
-          overview that's continuously enriched with up-to-the-minute information.
-          <br /><br />
-          But that's not all – we've gone above and beyond by integrating Selenium for web browser automation, expanding
-          the horizon of data collection. Our platform spans three key product categories: Movies/TV Series sourced from
-          IMDB, Mobile Phones curated from Gadgets NDTV, and Android Apps gleaned from the Google Play Store. This
-          curated collection forms the heart of our extensive dataset, boasting an impressive range of content – 7 lakh
-          movies and TV series from IMDB, 10,000 mobile phones from Gadgets NDTV, and 20,000 Android apps from the
-          Google Play Store.
-          <br /><br />
-          Efficiency is paramount, and that's why we've employed Python-generated CSV files to optimize data management.
-          Accessing and manipulating information has never been more streamlined and convenient. Our journey doesn't
-          stop at data collection; we've put extra effort into crafting a clean, cohesive dataset. Through meticulous
-          data cleaning and precise formatting, we've ensured that the dataset maintains its accuracy and reliability.
-          <br /><br />
-          Embark on this thrilling voyage of exploration and revelation. Immerse yourself in the seamless blend of
-          cutting-edge technology and insightful data, crafting an unmatched user experience. As our platform unfolds,
-          we extend a heartfelt invitation to discover a realm where comprehensive reviews are just a click away. Step
-          into the forefront of product exploration – welcome to our web application! Your gateway to informed decisions
-          and an enriched digital journey beckons.
-        </p>
-        <h3 class="major readm">Languages/Tools: </h3>
-        <p class="lang">Python, HTML5, CSS, Selenium, Node.Js, Jupyter, Google Collab, Firebase</p>
-        <a class="button" href="https://github.com/stark-praty/Reviewer" style="margin-left: 200px;">Project Link</a>
-      </article>
-
-      <article class="readmore" id="read2">
-        <h2 class="major">Movie Recommendation System</h2>
-        <span class="image main"><img src="images/pic03.jpg" style="margin-top: -20px" /></span>
-        <p style="text-align: justify;">
-          I have developed a console-based application utilizing Python, which offers real-time data updates. The
-          application employs advanced data mining and web crawling techniques to extract live information from IMDB,
-          ensuring users have access to the most current content. By seamlessly integrating Python's capabilities, the
-          application guarantees efficient data collection and processing. This console-based solution allows users to
-          interact seamlessly with real-time data feeds, enabling them to make informed decisions or stay updated with
-          entertainment trends. The application's reliance on IMDB's live data calls ensures a dynamic and precise data
-          stream, enhancing its reliability and accuracy.
-          <br><br> The application comprises three distinctive sections, each catering to specific user needs. The
-          "Search by Name" section enables users to input keywords such as movie titles, actors, or TV series names,
-          ensuring efficient retrieval of pertinent information. The "Search by Actor" function appeals to users
-          interested in exploring an actor's body of work, presenting comprehensive details of their filmography and
-          contributions to the entertainment industry. The "Top Rated" section curates the most highly acclaimed content
-          based on user reviews and ratings, guiding users toward quality entertainment options. This segmented
-          structure facilitates effortless exploration, discovery, and access to desired content, contributing to a
-          user-friendly experience.
-        </p>
-        <h3 class="major readm">Languages/Tools: </h3>
-        <p class="lang">Python</p>
-        <a class="button" href="https://github.com/stark-praty/Movei_Recommendation-Python">Project Link</a>
-      </article>
-
-      <article class="readmore" id="read1">
-        <h2 class="major">School Management System</h2>
-        <span class="image main"><img src="images/pic03.jpg" style="margin-top: -20px" /></span>
-        <p>
-          Basic school management system having records of student and
-          also containing library database. Different Departments of school
-          have different access level; Java, HTML, CSS.
-        </p>
-        <h3 class="major readm">Languages/Tools: </h3>
-        <p class="lang">Java, Eclipse</p>
-        <a class="button" href="https://github.com/stark-praty/Student_management">Project Link</a>
-      </article>
-
-
-      <!-- Contact -->
-      <article id="contact">
-        <h2 class="major">Contact</h2>
-
-        <form action="https://api.web3forms.com/submit" method="POST">
-          <input type="hidden" name="access_key" value="ea2c2099-4cdf-44f0-8b5e-4a03670b0e13">
-
-          <div class="form-floating">
-            <input type="name" class="form-control" id="floatingInput" name="fullName" placeholder="" required>
-            <label for="floatingInput">Full Name</label>
-          </div>
-
-          <div class="form-floating">
-            <input type="email" class="form-control" id="floatingInput" name="email" placeholder="" required>
-            <label for="floatingInput">Email address</label>
-          </div>
-
-          <div class="form-floating">
-            <textarea class="form-control" placeholder="" id="floatingTextarea2" name="messgae"
-              style="height: 100px"></textarea>
-            <label for="floatingTextarea2">Message</label>
-          </div>
-          <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
-          <div class="row">
-            <div class="col-md-7 buttonRow">
-              <button class="button" type="submit">Send</button>
-            </div>
-
-            <!-- <h4>Email:</h4>
-            <p>
-              <a href="mailto:pratyush.garg47@outlook.com">pratyush.garg47@outlook.com</a>
-            </p>
-            <h4>Mobile:</h4>
-            <p><a href="tel:+91 9891211404">+91 9891211404</a><br>
-              <a href="tel:+44 7466587907">+44 7466587907</a>
-            </p> -->
-            <div class="col-md-5">
-              <ul class="icons">
-                <li style="margin-bottom: 20px">
-                  <a href="https://www.linkedin.com/in/pratyushgarg7/"><i class="fa-brands fa-linkedin fa-xl"></i></a>
-                </li>
-                <li style="margin-bottom: 20px">
-                  <a href="https://github.com/stark-praty"><i class="fa-brands fa-github fa-xl"></i></a>
-                </li>
-                <!-- <li>
-                    <a href="#" class="icon brands fa-facebook-f"
-                      ><span class="label">Facebook</span></a>
-                  </li>
-                  <li>
-                    <a href="#" class="icon brands fa-instagram"
-                      ><span class="label">Instagram</span></a>
-                  </li> -->
-              </ul>
-            </div>
-          </div>
-        </form>
-      </article>
-
-      <article id="skills">
-        <h2 class="major">Skills</h2>
-        <!-- <span class="image main"><img src="images/pic01.jpg" /></span> -->
-        <h3 class="major" style="margin-bottom: 15px;">Programming</h3>
-        <ul class="ulheaderprog">
-          <li class="button primary button-odds" data-toggle="tooltip" data-placement="top" title="C Language"><i
-              class="fa-solid fa-c"></i></li>
-          <li class="button button-evens" data-toggle="tooltip" data-placement="top" title="C++ Language"><i
-              class="devicon-cplusplus-line-wordmark"></i></li>
-          <li class="button primary button-odds" data-toggle="tooltip" data-placement="top" title="Python Language"><i
-              class="fa-brands fa-python"></i></li>
-          <li class="button button-evens" data-toggle="tooltip" data-placement="top" title="CSharp Language"><i
-              class="devicon-csharp-plain-wordmark"></i></li>
-          <li class="button primary button-odds" data-toggle="tooltip" data-placement="top" title="Java Language"><i
-              class="fa-brands fa-java"></i></li>
-          <li class="button button-evens" data-toggle="tooltip" data-placement="top" title="SQL Server"><i
-              class="devicon-microsoftsqlserver-plain"></i></li>
-          <li class="button primary button-odds" data-toggle="tooltip" data-placement="top" title="HTML5"><i
-              class="fa-brands fa-html5"></i></li>
-          <li class="button button-evens" data-toggle="tooltip" data-placement="top" title="CSS3"><i
-              class="fa-brands fa-css3-alt"></i></li>
-          <li class="button primary button-odds" data-toggle="tooltip" data-placement="top" title="R Language"><i
-              class="fa-brands fa-r-project"></i></li>
-        </ul>
-
-        <h3 class="major" style="margin-bottom: 15px;">Tools/Softwares</h3>
-        <ul class="ulheaderprog">
-          <li class="button primary button-odds" data-toggle="tooltip" data-placement="top" title="Jupyter Notebook"><i
-              class="devicon-jupyter-plain-wordmark colored"></i></li>
-          <li class="button button-evens" data-toggle="tooltip" data-placement="top" title="Visual Studio"><i
-              class="devicon-visualstudio-plain"></i></li>
-          <li class="button primary button-odds" data-toggle="tooltip" data-placement="top" title="Git"><i
-              class="devicon-git-plain"></i></li>
-          <li class="button button-evens" data-toggle="tooltip" data-placement="top" title="Atlassian JIRA"><i
-              class="fa-brands fa-jira"></i></li>
-          <li class="button primary button-odds" data-toggle="tooltip" data-placement="top" title="Azure"><i
-              class="devicon-azure-plain"></i> </li>
-          <li class="button button-evens" data-toggle="tooltip" data-placement="top" title="Trello"><i
-              class="fa-brands fa-trello"></i></li>
-          <li class="button primary button-odds" data-toggle="tooltip" data-placement="top" title="Unity Player"><i
-              class="fa-brands fa-unity"></i></li>
-          <li class="button button-evens" data-toggle="tooltip" data-placement="top" title="Slack"><i
-              class="devicon-slack-plain"></i></li>
-          <li class="nologoi button primary button-odds" data-toggle="tooltip" data-placement="top" title="NetLogo">
-            NetLogo
-          </li>
-          <li class="nologoi button button-evens" data-toggle="tooltip" data-placement="top" title="ChatGPT 4">ChatGPT 4
-          </li>
-          <li class="nologoi button primary button-odds" data-toggle="tooltip" data-placement="top"
-            title="Adobe Premier Pro">Adobe Premier Pro</li>
-          <li class="nologoi button button-evens" data-toggle="tooltip" data-placement="top" title="RunwayML">RunwayML
-          </li>
-          <li class="nologoi button primary button-odds" data-toggle="tooltip" data-placement="top" title="CapCut">
-            CapCut
-          </li>
-          <li class="nologoi button button-evens" data-toggle="tooltip" data-placement="top" title="DALL·E 3">DALL·E 3
-          </li>
-          <li class="nologoi button primary button-odds" data-toggle="tooltip" data-placement="top" title="HeyGen">
-            HeyGen
-          </li>
-
-          <li class="nologoi button button-evens" data-toggle="tooltip" data-placement="top" title="Midjourney">
-            Midjourney
-          </li>
-          <li class="nologoi button primary button-odds" data-toggle="tooltip" data-placement="top" title="Pika Labs">
-            Pika Labs
-          </li>
-          <li class="nologoi button button-evens" data-toggle="tooltip" data-placement="top" title="LeonardoAi">
-            LeonardoAi
-          </li>
-          <li class="nologoi button primary button-odds" data-toggle="tooltip" data-placement="top" title="Narakeet">
-            Narakeet
-          </li>
-          <li class="nologoi button button-evens" data-toggle="tooltip" data-placement="top" title="Elevenlabs">
-            Elevenlabs
-          </li>
-        </ul>
-
-        <h3 class="major" style="margin-bottom: 15px;">Frameworks</h3>
-        <ul class="ulheaderprog" style="margin-bottom: 10px;">
-          <li class="button primary button-odds" data-toggle="tooltip" data-placement="top" title="0"><i
-              class="devicon-dot-net-plain"></i></li>
-          <li class="button button-evens" data-toggle="tooltip" data-placement="top" title="Docker"><i
-              class="devicon-docker-plain"></i></li>
-          <li class="button primary button-odds" data-toggle="tooltip" data-placement="top" title="NetMVC"><i
-              class="devicon-dotnetcore-plain"></i></li>
-          <li class="nologoi button button-evens">Machine Learning</li>
-          <li class="nologoi button primary button-odds">Data Science</li>
-          <li class="nologoi button button-evens">Wav2Lip</li>
-          <li class="nologoi button primary button-odds">Huggingface.io</li>
-          <li class="nologoi button button-evens">Streamlit</li>
-        </ul>
-      </article>
     </div>
-
-    <!-- Footer -->
-    <footer id="footer" style="color: #ffffff;">
-      <p class="copyright">&copy; Designed by Pratyush Garg</p>
-    </footer>
   </div>
 
-  <!-- BG -->
-  <div id="bg"></div>
+  <main id="top" class="wrap">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">Software engineering · Applied AI · Systems architecture</div>
+        <h1>Pratyush<br><span>Garg.</span></h1>
+        <p class="lead">I build software that turns complicated workflows into systems people can use, trust and grow with.</p>
+        <p class="sublead">Co-Founder &amp; Chief Architect at PSYNOVA Digital. MSc Advanced Computer Science (Distinction), University of Hertfordshire. Working across backend engineering, cloud platforms, enterprise software and AI-enabled automation.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore selected work</a>
+          <a class="btn" href="https://www.linkedin.com/in/pratyushgarg7/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn" href="https://github.com/stark-praty" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <aside class="profile-card" aria-label="Profile">
+        <img class="portrait" src="images/A11.jpg" alt="Portrait of Pratyush Garg">
+        <div class="profile-meta">
+          <div><strong>Pratyush Garg</strong><span>Delhi, India · Building at the intersection of software and AI</span></div>
+          <span class="status">Open to ideas</span>
+        </div>
+      </aside>
+    </header>
 
-  <!-- Scripts -->
-  <script src="assets/js/jquery.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-    integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
-    crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
-    integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
-    crossorigin="anonymous"></script>
-  <script src="assets/js/browser.min.js"></script>
-  <script src="assets/js/breakpoints.min.js"></script>
-  <script src="assets/js/util.js"></script>
-  <script src="assets/js/main.js"></script>
+    <div class="quickfacts" aria-label="Profile highlights">
+      <div class="fact"><strong>MSc · Distinction</strong><span>Advanced Computer Science</span></div>
+      <div class="fact"><strong>Co-Founder</strong><span>PSYNOVA Digital</span></div>
+      <div class="fact"><strong>Azure Developer</strong><span>Microsoft AZ-204</span></div>
+      <div class="fact"><strong>Engineering-led</strong><span>From discovery to deployment</span></div>
+    </div>
+
+    <section id="about">
+      <div class="section-head">
+        <div><div class="section-kicker">01 / About</div><h2>Engineering with<br>the real workflow in mind.</h2></div>
+        <p class="section-intro">I’m interested in the space between a business problem and a dependable technical system: understanding the process, modelling the data, choosing the architecture and shipping something maintainable.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>My background spans backend and full-stack development, cloud-hosted applications, API integrations, automation and applied machine learning. I have worked with Python, C#/.NET and JavaScript ecosystems, and have built across web applications, healthcare workflows, dashboards and computer-vision systems.</p>
+          <p>Today, I co-lead PSYNOVA Digital, a software consulting and AI engineering practice. The work is problem-first: custom software, ERP and business systems, AI-driven automation, cloud engineering and integrations shaped around how teams actually operate.</p>
+          <p>I enjoy moving between technical depth and business context—speaking with stakeholders, turning ambiguous requirements into a buildable scope, and staying involved from system design through implementation.</p>
+        </div>
+        <div class="principles">
+          <div class="principle"><strong>Build for operations</strong><span>Software should reduce friction in the process, not create another layer of work.</span></div>
+          <div class="principle"><strong>Make integrations reliable</strong><span>APIs, data quality, permissions and failure handling matter as much as the interface.</span></div>
+          <div class="principle"><strong>Keep humans in control</strong><span>Automation should be observable, permissioned and easy to intervene in when it matters.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="focus">
+      <div class="section-head">
+        <div><div class="section-kicker">02 / Technical focus</div><h2>Where I do my<br>best engineering.</h2></div>
+        <p class="section-intro">A practical blend of product engineering, data workflows and applied AI—not just model demos.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><div class="number">01 — BACKEND &amp; PLATFORMS</div><h3>Application engineering</h3><p>Backend services, REST APIs, database-backed applications, enterprise workflows and full-stack delivery with Python, .NET, React and Angular ecosystems.</p></article>
+        <article class="card"><div class="number">02 — APPLIED AI</div><h3>AI &amp; automation</h3><p>Machine learning, computer vision, workflow automation, document-oriented processes and AI-enabled features integrated into broader software systems.</p></article>
+        <article class="card"><div class="number">03 — CLOUD &amp; DATA</div><h3>Cloud and integration</h3><p>Azure application hosting, deployment workflows, relational databases, system integration and operational dashboards for decision support.</p></article>
+      </div>
+      <div style="height:22px"></div>
+      <div class="skill-groups">
+        <div class="skill-group"><h3>Languages</h3><div class="tags"><span class="tag">Python</span><span class="tag">C#</span><span class="tag">Java</span><span class="tag">JavaScript</span><span class="tag">SQL</span><span class="tag">R</span><span class="tag">HTML / CSS</span></div></div>
+        <div class="skill-group"><h3>Frameworks &amp; application tools</h3><div class="tags"><span class="tag">.NET Core</span><span class="tag">ASP.NET MVC</span><span class="tag">React</span><span class="tag">Angular</span><span class="tag">Node.js</span><span class="tag">Streamlit</span><span class="tag">PyQt5</span></div></div>
+        <div class="skill-group"><h3>Data, AI &amp; vision</h3><div class="tags"><span class="tag">PostgreSQL</span><span class="tag">SQL Server</span><span class="tag">MySQL</span><span class="tag">MongoDB</span><span class="tag">OpenCV</span><span class="tag">Ultralytics YOLO</span><span class="tag">Data mining</span><span class="tag">Web scraping</span></div></div>
+        <div class="skill-group"><h3>Cloud &amp; delivery</h3><div class="tags"><span class="tag">Microsoft Azure</span><span class="tag">Azure DevOps</span><span class="tag">Git</span><span class="tag">Docker</span><span class="tag">Jira</span><span class="tag soft">AWS / cloud architecture</span></div></div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="section-head">
+        <div><div class="section-kicker">03 / Experience</div><h2>Work, ownership<br>and technical delivery.</h2></div>
+        <p class="section-intro">Roles and responsibilities based on the profile and project information available. Dates are shown only where they were already documented.</p>
+      </div>
+      <div class="timeline">
+        <article class="role">
+          <div class="date">2025 — PRESENT</div>
+          <div><h3>Co-Founder &amp; Chief Architect</h3><div class="org">PSYNOVA Digital · New Delhi</div><p>Co-founded a software consulting and AI engineering practice. Lead and contribute to solution architecture, custom software, ERP and business platforms, AI-enabled workflows, cloud engineering and system integrations. Stay hands-on across discovery, technical design and delivery.</p><a class="inline-link" href="https://psynovatech.in/" target="_blank" rel="noopener">Company website ↗</a></div>
+        </article>
+        <article class="role">
+          <div class="date">JUL 2023 — PRESENT</div>
+          <div><h3>Independent Software Development &amp; Consulting</h3><div class="org">Freelance / Client projects</div><p>Developed and supported web applications, data and reporting dashboards, automation tools and AI-assisted content workflows. Work includes translating client requirements into practical technical scopes and building maintainable solutions.</p></div>
+        </article>
+        <article class="role">
+          <div class="date">MAY 2021 — AUG 2022</div>
+          <div><h3>Cloud Engineer (CEI)</h3><div class="org">Hanu Software Solutions</div><p>Developed web applications using ASP.NET MVC, .NET Core, SQL Server, HTML, CSS and JavaScript. Contributed to a healthcare records platform using React, .NET APIs, HAPI FHIR and PostgreSQL, including patient-history integration and PDF health-report workflows. Also worked with Azure application hosting and project delivery workflows.</p></div>
+        </article>
+        <article class="role">
+          <div class="date">JUL 2020</div>
+          <div><h3>Machine Learning Intern</h3><div class="org">Smart Study Hub</div><p>Worked on regression analysis of COVID-19 data using Python, along with data mining, web scraping and preparation of cleaned datasets.</p></div>
+        </article>
+        <article class="role">
+          <div class="date">JUN 2018 — AUG 2018</div>
+          <div><h3>Junior Java Developer</h3><div class="org">ISSAC IT Labs Solutions LLP</div><p>Worked on Java full-stack development during an early software development internship.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-head">
+        <div><div class="section-kicker">04 / Selected projects</div><h2>Systems built around<br>real problems.</h2></div>
+        <p class="section-intro">A mix of client delivery, applied engineering and academic projects. Ongoing work is labelled as such rather than presented as finished.</p>
+      </div>
+      <div class="project-grid">
+        <article class="project">
+          <div class="project-top"><span class="project-type">Computer vision · Safety-adjacent</span><span class="number">01</span></div>
+          <h3>SaveChild Bharat</h3>
+          <p>A child-safety monitoring system concept combining face recognition across multiple camera feeds with YOLO-based detection of potentially hazardous objects in user-defined zones. The implementation used RTSP streams, OpenCV, Ultralytics YOLO and API-driven configuration for users, cameras and zones, with multiprocessing and multithreading for concurrent monitoring.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">YOLO</span><span class="tag">RTSP</span></div>
+        </article>
+        <article class="project">
+          <div class="project-top"><span class="project-type">Enterprise software · PSYNOVA</span><span class="number">02</span></div>
+          <h3>Kanchaz — Multi-Branch ERP</h3>
+          <p>PSYNOVA case study: a business operations platform for a beverage manufacturer and retail network, covering branch inventory, sales, purchases, payments, ledgers, role-based access and a consolidated HQ dashboard. My role at PSYNOVA includes architecture and hands-on technical leadership across enterprise platforms.</p>
+          <div class="tags"><span class="tag">Angular</span><span class="tag">Ionic</span><span class="tag">MongoDB</span><span class="tag">REST APIs</span></div>
+          <a class="inline-link" href="https://psynovatech.in/" target="_blank" rel="noopener">PSYNOVA project portfolio ↗</a>
+        </article>
+        <article class="project">
+          <div class="project-top"><span class="project-type">Healthcare technology · Hanu</span><span class="number">03</span></div>
+          <h3>Healthcare Records Platform</h3>
+          <p>Contributed to a healthcare records management web application integrating React, .NET APIs, HAPI FHIR and PostgreSQL. Work included patient-record workflows, retrieving patient history through EPIC integration and generating PDF health reports.</p>
+          <div class="tags"><span class="tag">React</span><span class="tag">.NET APIs</span><span class="tag">HAPI FHIR</span><span class="tag">PostgreSQL</span></div>
+        </article>
+        <article class="project">
+          <div class="project-top"><span class="project-type">Automation · MSc project</span><span class="number">04</span></div>
+          <h3>Multi-Platform Broadcast Bot</h3>
+          <p>Built as an MSc project exploring browser automation and multilingual content distribution. The system used Python and Playwright to automate media-rich messaging workflows and Argos Translate for translation across platforms.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Playwright</span><span class="tag">Streamlit</span><span class="tag">Argos Translate</span></div>
+        </article>
+        <article class="project">
+          <div class="project-top"><span class="project-type">Data &amp; reporting · In progress</span><span class="number">05</span></div>
+          <h3>Tally-Connected Financial Dashboard</h3>
+          <p>Designing a focused dashboard for accounting workflows, using Tally as the source system. The scope includes receivables and payables, sales and purchases, profit and loss, day book views, cash and bank summaries, date filters and drill-down reporting.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Tally XML</span><span class="tag">Dashboards</span><span class="tag">Data integration</span></div>
+        </article>
+        <article class="project">
+          <div class="project-top"><span class="project-type">Research &amp; statistics · MSc</span><span class="number">06</span></div>
+          <h3>Research Analysis</h3>
+          <p>Statistical analysis using the Cleveland heart-disease dataset, exploring whether mean cholesterol levels differed between male and female groups. The project covered data filtering, exploratory visualisation and selection of an appropriate analysis approach.</p>
+          <div class="tags"><span class="tag">R</span><span class="tag">Statistics</span><span class="tag">Data analysis</span></div>
+          <a class="inline-link" href="https://github.com/stark-praty/Research_Analysis" target="_blank" rel="noopener">View repository ↗</a>
+        </article>
+        <article class="project">
+          <div class="project-top"><span class="project-type">Desktop application · B.Tech</span><span class="number">07</span></div>
+          <h3>Report Summary Generation</h3>
+          <p>An extractive document summarisation application that accepts common document formats, cleans and processes text, scores sentence relevance and presents summaries through a desktop interface.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">PyQt5</span><span class="tag">NLP</span></div>
+          <a class="inline-link" href="https://github.com/stark-praty/Report_Summary_Generation" target="_blank" rel="noopener">View repository ↗</a>
+        </article>
+        <article class="project">
+          <div class="project-top"><span class="project-type">Product data · B.Tech</span><span class="number">08</span></div>
+          <h3>Reviewer</h3>
+          <p>A product-discovery and review aggregation web application combining Node.js, Python data collection, browser automation and data-cleaning workflows across movie, mobile and app datasets.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Node.js</span><span class="tag">Selenium</span><span class="tag">Firebase</span></div>
+          <a class="inline-link" href="https://github.com/stark-praty/Reviewer" target="_blank" rel="noopener">View repository ↗</a>
+        </article>
+      </div>
+      <div class="note">Some client and academic work is not publicly open-sourced. Descriptions are scoped to the work and responsibilities recorded in my portfolio and project material; they do not imply that private client code is available for review.</div>
+    </section>
+
+    <section id="safety">
+      <div class="section-head">
+        <div><div class="section-kicker">05 / AI safety &amp; security</div><h2>Building AI systems<br>with boundaries.</h2></div>
+        <p class="section-intro">My current foundation is applied software and AI engineering. I am developing a more focused interest in the reliability, security and responsible deployment of AI-enabled systems.</p>
+      </div>
+      <div class="safety-grid">
+        <div class="safety-copy">
+          <p>SaveChild Bharat gave me direct engineering exposure to computer vision in a sensitive child-safety context. It made the consequences of detection errors, sensitive video processing and automated alerts concrete—not abstract design questions.</p>
+          <p>My next step is to study these issues more systematically: how to evaluate models under realistic conditions, communicate uncertainty, minimise data exposure and keep people meaningfully in control when automated outputs may affect decisions.</p>
+          <p>I am also interested in agentic systems and enterprise automation, especially the security boundary around tools: permissions should be enforced by the surrounding software, not left solely to a model’s judgement.</p>
+        </div>
+        <div>
+          <div class="interest-list">
+            <div class="interest">Computer-vision evaluation and failure analysis</div>
+            <div class="interest">Privacy-aware data handling and retention</div>
+            <div class="interest">False positives, false negatives and uncertainty</div>
+            <div class="interest">Human review for consequential decisions</div>
+            <div class="interest">Tool permissions and least privilege</div>
+            <div class="interest">Audit logs and traceable AI actions</div>
+            <div class="interest">Robustness and evaluation of AI workflows</div>
+            <div class="interest">Security boundaries for AI agents</div>
+          </div>
+          <div class="note">Positioning note: these are active areas of interest and intended research directions—not claims of published AI safety research or independently validated safety controls in the projects above.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="section-head">
+        <div><div class="section-kicker">06 / Education &amp; credentials</div><h2>Academic foundation.</h2></div>
+        <p class="section-intro">Computer science foundations with postgraduate study in advanced computing, robotics, algorithms and the legal and ethical responsibilities of software development.</p>
+      </div>
+      <div class="education-grid">
+        <article class="edu"><div class="date">2022 — 2024</div><h3>MSc Advanced Computer Science · Distinction</h3><p>University of Hertfordshire, United Kingdom</p><p>Relevant modules: Artificial Life with Robotics, Computational Algorithms and Paradigms, Team Research and Development Project, Legal and Ethical Practice.</p><p>Activities: Student Ambassador; Student Specs Member, Computer Science Department.</p></article>
+        <article class="edu"><div class="date">2017 — 2021</div><h3>B.Tech Computer Science &amp; Engineering</h3><p>HMR Institute of Technology and Management, Delhi</p><p>Undergraduate foundation in software development, programming, data structures and computer science.</p></article>
+      </div>
+      <div class="certs">
+        <span class="cert">Microsoft Certified: Azure Developer Associate · AZ-204</span>
+        <span class="cert">Python for Data Science · GreyAtom</span>
+        <span class="cert">Software Engineering Virtual Experience · JPMorgan Chase</span>
+        <span class="cert">Certificate of Publication · IJMTER (Jun 2021)</span>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <div>
+          <div class="section-kicker">07 / Contact</div>
+          <h2>Let’s talk about<br>systems that matter.</h2>
+          <p>For fellowship conversations, technical collaborations or software and AI engineering work, the best way to reach me is through LinkedIn or GitHub.</p>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="https://www.linkedin.com/in/pratyushgarg7/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+          <a class="btn" href="https://github.com/stark-praty" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn" href="https://psynovatech.in/" target="_blank" rel="noopener">PSYNOVA Digital ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <footer><div>© <span id="year">2026</span> Pratyush Garg</div><span>Software engineering · Applied AI · Responsible systems</span></footer>
+  </main>
 </body>
-
 </html>
