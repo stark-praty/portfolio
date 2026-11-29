@@ -583,3 +583,40 @@ body.is-article-visible #header, body.is-article-visible #footer { transform: no
   #header h1.hero-name { font-size: clamp(2rem, 10vw, 3.25rem) !important; line-height: 1.13 !important; }
   #header .content .inner { overflow: visible; }
 }
+
+
+/* Fix legacy negative list spacing that caused job titles and subtitles to collide. */
+#main > article .experience-entry h3,
+#main > article .education-item h3 {
+  display: block !important;
+  position: static !important;
+  color: #f5f3fb !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  font-size: clamp(1.1rem, 2.4vw, 1.45rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.45 !important;
+  margin: .35rem 0 .65rem !important;
+  letter-spacing: -.025em !important;
+}
+#main > article .experience-entry h4,
+#main > article .education-item h4 {
+  display: block !important;
+  position: static !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  font-size: .95rem !important;
+  font-weight: 650 !important;
+  line-height: 1.55 !important;
+  margin: 0 0 1rem !important;
+}
+#main > article .experience-entry ul.work {
+  margin: .7rem 0 0 !important;
+  padding-left: 1.25rem !important;
+  text-align: left !important;
+}
+#main > article .experience-entry ul.work li {
+  margin: 0 0 .55rem !important;
+  padding-left: .15rem !important;
+  line-height: 1.75 !important;
+}
