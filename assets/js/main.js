@@ -380,7 +380,7 @@
     const t=timestamp*.00011;
     const rx = -.22 + pointerY*.32 + Math.sin(t*.7)*.08;
     const ry = t + pointerX*.45;
-    const shift = window.innerWidth < 700 ? .12 : 1.28;
+    const shift = window.innerWidth < 700 ? -.28 : -1.48;
     const model = multiply(translation(shift, 0, -4.8), multiply(rotationY(ry), rotationX(rx)));
     const proj = perspective(Math.PI/3.25, width/Math.max(1,height), .1, 40);
     const mvp = multiply(proj, model);
