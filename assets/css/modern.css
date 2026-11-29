@@ -1294,3 +1294,207 @@ body.portfolio-active #immersive-scene { opacity: .68; }
 @media (prefers-reduced-motion: reduce) {
   #immersive-scene { transition: none; }
 }
+
+
+/* TAB CARD MODE: hero is the homepage; the portfolio opens one card at a time. */
+#portfolio-stage {
+  position: relative;
+  z-index: 4;
+  min-height: 100vh;
+}
+#portfolio-stage #site-nav {
+  position: sticky !important;
+  top: .65rem !important;
+  z-index: 120 !important;
+  width: min(1180px, 100%) !important;
+  margin: 1.15rem auto 1.25rem !important;
+  padding: 0 2px;
+  isolation: isolate;
+}
+#portfolio-stage #site-nav ul {
+  width: 100%;
+  justify-content: center;
+  flex-wrap: wrap;
+  border: 1px solid rgba(233,130,173,.31) !important;
+  border-radius: 7px !important;
+  background: rgba(22,24,30,.91) !important;
+  box-shadow: 0 12px 34px rgba(0,0,0,.34), inset 0 1px rgba(255,255,255,.06);
+  backdrop-filter: blur(18px) saturate(1.12);
+  -webkit-backdrop-filter: blur(18px) saturate(1.12);
+}
+#portfolio-stage #site-nav:before,
+#portfolio-stage #site-nav:after {
+  content: "";
+  position: absolute;
+  top: 17%;
+  bottom: 17%;
+  width: 2px;
+  border-radius: 4px;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, #e982ad 22%, #aa8acb 78%, transparent);
+  box-shadow: 0 0 8px rgba(233,130,173,.42), 0 0 18px rgba(170,138,203,.22);
+  z-index: 2;
+}
+#portfolio-stage #site-nav:before { left: -2px; }
+#portfolio-stage #site-nav:after { right: -2px; }
+#portfolio-stage #site-nav ul li a {
+  padding: .78rem 1rem;
+  font-size: .76rem;
+  letter-spacing: .08em;
+  transition: background .22s ease, color .22s ease, box-shadow .22s ease;
+}
+#portfolio-stage #site-nav ul li a.active {
+  background: linear-gradient(110deg, rgba(217,110,157,.21), rgba(170,138,203,.14)) !important;
+  box-shadow: inset 0 -2px 0 #e982ad, 0 0 15px rgba(233,130,173,.08);
+}
+#portfolio-stage .scroll-cue { display: none !important; }
+
+/* Show only the selected content card. Tab switches no longer push Skills/Contact to the page bottom. */
+#portfolio-stage #main {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 60vh;
+}
+#portfolio-stage #main > article[id] {
+  display: none !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0;
+  margin: 1.1rem auto 2rem !important;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(9px);
+  scroll-margin-top: 92px;
+}
+#portfolio-stage #main > article[id].is-active {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  animation: portfolioCardEnter .28s ease both;
+}
+@keyframes portfolioCardEnter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+#portfolio-stage #main > article.readmore .panel-back-link {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 1.2rem;
+  padding: .52rem .82rem;
+  border: 1px solid rgba(233,130,173,.32);
+  border-radius: 5px;
+  color: #ef9fbe !important;
+  font-size: .78rem;
+  text-decoration: none;
+  background: rgba(217,110,157,.07);
+}
+#portfolio-stage #main > article.readmore .panel-back-link:hover {
+  background: rgba(217,110,157,.15);
+  border-color: rgba(233,130,173,.6);
+}
+#portfolio-stage #main > article[id] p,
+#portfolio-stage #main > article[id] li {
+  font-size: clamp(.94rem, .25vw + .88rem, 1.04rem) !important;
+  line-height: 1.82 !important;
+}
+#portfolio-stage #main > article[id] h2.major {
+  font-size: clamp(2rem, 2.1vw, 2.55rem) !important;
+  line-height: 1.2 !important;
+  margin-bottom: 1.2rem !important;
+}
+#portfolio-stage #main > article[id] h3 {
+  font-size: clamp(1.12rem, .55vw + 1rem, 1.34rem) !important;
+  line-height: 1.42 !important;
+}
+#portfolio-stage #main > article[id] h4 {
+  font-size: 1rem !important;
+}
+#portfolio-stage #main > article[id] .section-kicker,
+#portfolio-stage #main > article[id] .project-label,
+#portfolio-stage #main > article[id] .experience-date,
+#portfolio-stage #main > article[id] .experience-type {
+  font-size: .72rem !important;
+  letter-spacing: .11em;
+}
+
+/* Recover the missing WebGL globe: it must sit above the photo background, below the cards. */
+#bg { z-index: 1 !important; }
+#immersive-scene {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2 !important;
+  display: block !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+  mix-blend-mode: screen !important;
+  filter: none !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+  transition: opacity .55s ease !important;
+}
+body.portfolio-active #immersive-scene { opacity: .43 !important; }
+body.portfolio-active #scene-hud { opacity: .8 !important; visibility: visible !important; }
+#scene-hud {
+  z-index: 6 !important;
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+#scene-hud .hud-pulse {
+  background: #e982ad !important;
+  box-shadow: 0 0 8px rgba(233,130,173,.7) !important;
+}
+
+/* The content cards remain above the recovered moving globe. */
+#portfolio-stage, #header, #footer { position: relative; z-index: 4; }
+#portfolio-stage #main > article[id] {
+  background: linear-gradient(135deg, rgba(27,31,34,.71), rgba(24,24,31,.68)) !important;
+  backdrop-filter: blur(8px) saturate(1.04) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(1.04) !important;
+}
+
+/* Desktop readability and responsive sticky tabs. */
+@media (min-width: 1100px) {
+  #portfolio-stage #main > article[id] { padding: clamp(2rem, 2.5vw, 3.2rem) clamp(2rem, 3vw, 4rem); }
+  #portfolio-stage #main > article[id] p,
+  #portfolio-stage #main > article[id] li { font-size: 1.02rem !important; }
+}
+@media (max-width: 900px) {
+  #portfolio-stage #site-nav {
+    top: .35rem !important;
+    margin: .8rem auto 1rem !important;
+  }
+  #portfolio-stage #site-nav ul {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+  #portfolio-stage #site-nav ul li { flex: 0 0 auto; }
+  #portfolio-stage #site-nav ul li a {
+    white-space: nowrap;
+    padding: .72rem .82rem;
+    font-size: .7rem;
+  }
+}
+@media (max-width: 640px) {
+  #portfolio-stage #main > article[id] {
+    padding: 1.2rem .9rem !important;
+    margin: .85rem auto 1.2rem !important;
+  }
+  #portfolio-stage #main > article[id] p,
+  #portfolio-stage #main > article[id] li {
+    font-size: .94rem !important;
+    line-height: 1.76 !important;
+  }
+  #immersive-scene { opacity: 0 !important; }
+  body.portfolio-active #immersive-scene { opacity: .34 !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #portfolio-stage #main > article.is-active { animation: none !important; }
+  #immersive-scene { transition: none !important; }
+}
