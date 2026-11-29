@@ -620,3 +620,78 @@ body.is-article-visible #header, body.is-article-visible #footer { transform: no
   padding-left: .15rem !important;
   line-height: 1.75 !important;
 }
+
+
+/* Strong scoped overrides for legacy typography/layout rules on experience cards. */
+#main#main > article#work .experience-entry > h3 {
+  color: #f7f5fc !important;
+  background: none !important;
+  -webkit-text-fill-color: #f7f5fc !important;
+  text-fill-color: #f7f5fc !important;
+  display: block !important;
+  float: none !important;
+  clear: both !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  position: relative !important;
+  inset: auto !important;
+  transform: none !important;
+  margin: .8rem 0 .65rem !important;
+  padding: 0 !important;
+  font-size: clamp(1.2rem, 2.6vw, 1.65rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.4 !important;
+  letter-spacing: -.025em !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  overflow: visible !important;
+}
+#main#main > article#work .experience-entry > h4 {
+  color: #cbbaff !important;
+  display: block !important;
+  float: none !important;
+  clear: both !important;
+  position: relative !important;
+  inset: auto !important;
+  transform: none !important;
+  margin: 0 0 1.1rem !important;
+  padding: 0 !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  line-height: 1.55 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+#main#main > article#work .experience-entry > ul.work {
+  display: block !important;
+  float: none !important;
+  clear: both !important;
+  position: relative !important;
+  margin: 1rem 0 0 !important;
+  padding: 0 0 0 1.25rem !important;
+  list-style: square !important;
+  text-align: left !important;
+}
+#main#main > article#work .experience-entry > ul.work li {
+  display: list-item !important;
+  position: static !important;
+  margin: 0 0 .8rem !important;
+  padding: 0 !important;
+  font-size: 1rem !important;
+  line-height: 1.75 !important;
+}
+#main#main > article#work .experience-entry > p {
+  display: block !important;
+  clear: both !important;
+  margin: .5rem 0 1rem !important;
+  line-height: 1.75 !important;
+}
+#main#main > article#work .experience-meta {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: .75rem !important;
+  flex-wrap: wrap !important;
+  margin: 0 0 .5rem !important;
+}
