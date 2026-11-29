@@ -326,3 +326,160 @@ body:not(.is-preload) #header nav { animation: pgReveal .85s .15s cubic-bezier(.
 @media (prefers-reduced-motion: reduce) {
   *, *:before, *:after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+
+/* === Continuous portfolio layout: hero remains, article modals become full-page sections === */
+html { scroll-behavior: smooth; scroll-padding-top: 105px; }
+body { overflow-x: hidden; }
+#immersive-scene {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  z-index: 2; pointer-events: none; opacity: .67;
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.6) 13%, #000 50%, rgba(0,0,0,.75) 100%);
+}
+#scene-hud {
+  position: fixed; right: 24px; bottom: 18px; z-index: 3;
+  display: flex; align-items: center; gap: 8px;
+  color: rgba(205, 214, 238, .58);
+  font: 500 9px/1.4 "DM Mono", monospace; letter-spacing: .12em;
+  pointer-events: none; text-shadow: 0 2px 14px rgba(0,0,0,.8);
+}
+.hud-pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--pg-cyan); box-shadow: 0 0 12px var(--pg-cyan); animation: hudPulse 2s ease-in-out infinite; }
+.hud-divider { color: var(--pg-violet); }
+@keyframes hudPulse { 50% { opacity: .35; box-shadow: 0 0 2px var(--pg-cyan); } }
+#scroll-progress {
+  position: fixed; top: 0; left: 0; z-index: 100; width: 100%; height: 3px;
+  background: rgba(255,255,255,.04); pointer-events: none;
+}
+#scroll-progress span {
+  display: block; height: 100%; width: 0;
+  background: linear-gradient(90deg, var(--pg-violet), var(--pg-blue), var(--pg-cyan));
+  box-shadow: 0 0 14px rgba(114,226,209,.45);
+}
+#wrapper {
+  display: block; min-height: 100vh;
+  padding: 3.2rem clamp(1rem, 4vw, 3.5rem) 2rem;
+}
+#header {
+  width: min(1040px, 100%); margin: 0 auto;
+  position: relative; z-index: 4;
+}
+#header .content { width: 100%; }
+#header .content .inner { max-height: 60rem; }
+#header > *:before { background: linear-gradient(to bottom, var(--pg-violet), var(--pg-cyan)); }
+#header .logo { position: relative; z-index: 1; }
+
+/* Sticky section navigator — no modal open/close behavior. */
+#site-nav {
+  position: sticky; top: 12px; z-index: 50;
+  width: min(1100px, 100%); margin: 2.4rem auto 1rem;
+  display: flex; justify-content: center;
+  transition: transform .25s ease, opacity .25s ease;
+}
+#site-nav ul {
+  width: max-content; max-width: 100%;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 3px;
+  margin: 0; padding: 5px; list-style: none;
+  border: 1px solid rgba(197,201,233,.23); border-radius: 999px;
+  background: rgba(8, 13, 29, .82);
+  backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 12px 42px rgba(0,0,0,.28);
+}
+#site-nav ul li { margin: 0; padding: 0; border: 0 !important; }
+#site-nav ul li a {
+  display: block; min-width: unset; height: auto; line-height: 1.25;
+  padding: .72rem .92rem; border: 0; border-radius: 999px;
+  color: #cbd3e7 !important; font: 600 .67rem/1.3 "Manrope", sans-serif;
+  letter-spacing: .01em; text-transform: none;
+  transition: color .2s ease, background .2s ease, transform .2s ease;
+}
+#site-nav ul li a:hover { color: #fff !important; background: rgba(167,139,250,.13); transform: translateY(-1px); }
+#site-nav ul li a.active {
+  color: #fff !important;
+  background: linear-gradient(110deg, rgba(167,139,250,.3), rgba(114,226,209,.16));
+  box-shadow: inset 0 0 0 1px rgba(167,139,250,.28);
+}
+.scroll-cue {
+  width: max-content; margin: 1rem auto 0; display: flex; align-items: center; gap: 11px;
+  color: rgba(199,207,229,.57); font: 500 9px "DM Mono", monospace; letter-spacing: .18em;
+}
+.scroll-cue-line { width: 31px; height: 1px; background: linear-gradient(90deg, var(--pg-violet), transparent); }
+.scroll-cue-arrow { color: var(--pg-cyan); font-size: 14px; animation: cueDown 1.8s ease-in-out infinite; }
+@keyframes cueDown { 50% { transform: translateY(5px); } }
+
+/* All previous modal articles now become full-width scroll sections. */
+#main {
+  display: block !important; width: 100%; max-width: 100%;
+  margin: 0 auto; position: relative; z-index: 4;
+}
+#main > article {
+  display: block !important; visibility: visible !important;
+  position: relative; width: min(1120px, 100%); max-width: 1120px;
+  margin: clamp(2.4rem, 6vw, 5rem) auto;
+  padding: clamp(1.5rem, 4vw, 3.4rem);
+  transform: none; opacity: 1;
+  overflow: visible;
+  background: linear-gradient(145deg, rgba(10,16,34,.88), rgba(12,18,38,.73));
+  border: 1px solid rgba(164,166,218,.2);
+  border-radius: 25px;
+  box-shadow: 0 28px 90px rgba(0,0,0,.22), inset 0 1px rgba(255,255,255,.035);
+  backdrop-filter: blur(17px); -webkit-backdrop-filter: blur(17px);
+  scroll-margin-top: 108px;
+}
+#main > article:before {
+  content: ""; position: absolute; top: 0; left: 7%; right: 7%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(167,139,250,.65), rgba(114,226,209,.48), transparent);
+  pointer-events: none;
+}
+#main > article h2.major { color: #fff; }
+#main > article .image.main { overflow: hidden; border-radius: 16px; }
+#main > article img { transition: transform .65s cubic-bezier(.2,.8,.2,1), filter .65s ease; }
+#main > article .image.main:hover img { transform: scale(1.025); filter: saturate(1.15); }
+#main > article .portfolio-card, #main > article .experience-entry,
+#main > article .education-item, #main > article .skill-panel {
+  position: relative; z-index: 1;
+}
+#main > article#projects { width: min(1180px, 100%); }
+#main > article.readmore { width: min(980px, 100%); }
+#main > article#contact { width: min(920px, 100%); }
+#main > article#skills { width: min(1120px, 100%); }
+#main > article#safety, #main > article#education { width: min(1120px, 100%); }
+#main > article p { color: #d1d8e9; }
+
+/* Scroll reveal: content is visible immediately when JS is unavailable. */
+body.scroll-ready #main > article {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity .75s ease, transform .75s cubic-bezier(.2,.8,.2,1);
+}
+body.scroll-ready #main > article.is-visible { opacity: 1; transform: translateY(0); }
+body.scroll-ready #main > article:nth-child(2n).is-visible { transition-delay: .04s; }
+#footer { position: relative; z-index: 4; width: min(1100px, 100%); margin: 3rem auto 0; }
+
+/* Keep the original hero composition intact, while adding a subtle 3D light response. */
+#header .content .inner { position: relative; overflow: hidden; }
+#header .content .inner:after {
+  content: ""; position: absolute; width: 390px; height: 390px; border-radius: 50%;
+  right: -225px; top: -215px; pointer-events: none;
+  background: radial-gradient(circle, rgba(114,226,209,.13), rgba(167,139,250,.06) 44%, transparent 70%);
+  filter: blur(9px); animation: heroHalo 10s ease-in-out infinite alternate;
+}
+@keyframes heroHalo { to { transform: translate(-45px, 50px) scale(1.22); opacity: .55; } }
+body.is-article-visible #header, body.is-article-visible #footer { transform: none; filter: none; opacity: 1; }
+
+@media (max-width: 760px) {
+  #wrapper { padding: 1.8rem .85rem 1.3rem; }
+  #site-nav { top: 6px; margin: 1.3rem auto .8rem; }
+  #site-nav ul { width: 100%; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; border-radius: 16px; scrollbar-width: none; }
+  #site-nav ul::-webkit-scrollbar { display: none; }
+  #site-nav ul li { flex: 0 0 auto; }
+  #site-nav ul li a { padding: .68rem .78rem; white-space: nowrap; font-size: .65rem; }
+  #main > article { margin: 1.4rem auto 2rem; padding: 1.4rem 1rem; border-radius: 18px; scroll-margin-top: 86px; }
+  #immersive-scene { opacity: .36; mask-image: linear-gradient(to bottom, #000, rgba(0,0,0,.3)); }
+  #scene-hud { right: 12px; bottom: 8px; font-size: 7px; }
+  .scroll-cue { margin-top: .7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  #immersive-scene, #scene-hud { display: none; }
+  *, *:before, *:after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
